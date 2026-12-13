@@ -1,0 +1,43 @@
+/* Vỏ ứng dụng: sidebar, thanh điều hướng và vạch chỉ mục đang mở. */
+.app-shell {
+  position: relative;
+  isolation: isolate;
+}
+
+.page-heading {
+  position: relative;
+}
+
+.page-heading > * {
+  position: relative;
+  z-index: 1;
+}
+
+.topbar {
+  position: relative;
+}
+
+.nav-item {
+  position: relative;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.nav-item::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  bottom: 9px;
+  left: 0;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--green);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.2s var(--ease-garden);
+}
+
+.nav-item.active::before {
+  transform: scaleY(1);
+}

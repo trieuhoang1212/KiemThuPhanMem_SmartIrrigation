@@ -1,0 +1,329 @@
+.content.manager-page {
+  padding-bottom: 24px;
+}
+
+.manager-page .page-heading {
+  padding: 12px 0 10px;
+}
+
+.manager-page .analysis-zone-bar {
+  margin-bottom: 12px;
+}
+
+.manager-card {
+  padding: 16px;
+}
+
+.manager-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.manager-card-head h2 {
+  margin-top: 2px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.manager-card-hint {
+  max-width: 260px;
+  color: var(--faint);
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.manager-photo {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.manager-photo-preview {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+}
+
+.manager-photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: center;
+  gap: 8px;
+}
+
+.manager-hint {
+  color: var(--faint);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.manager-hint.dirty {
+  color: var(--amber);
+  font-weight: 500;
+}
+
+.group-water-hint {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-3);
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.group-water-hint strong {
+  color: var(--green-strong);
+  font-weight: 600;
+}
+
+.manager-photo-actions .manager-hint {
+  flex-basis: 100%;
+  margin-top: 2px;
+}
+
+.manager-form {
+  margin-top: 14px;
+}
+
+.manager-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.field textarea {
+  min-height: 52px;
+  resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--line-strong);
+  outline: 2px solid var(--focus-ring);
+}
+
+.manager-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.manager-form-footer .manager-hint {
+  max-width: 470px;
+}
+
+.form-error {
+  margin-top: 10px;
+  color: var(--red);
+  font-size: 11.5px;
+}
+
+.form-success {
+  margin-top: 10px;
+  color: var(--green-strong);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.soil-plan {
+  margin-bottom: 16px;
+}
+
+.soil-plan-toolbar {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 14px;
+  align-items: end;
+  margin-top: 12px;
+}
+
+.soil-plan-context {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-bottom: 2px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.soil-plan-context p {
+  margin: 0;
+}
+
+.soil-plan-table-wrap {
+  margin-top: 10px;
+  overflow-x: auto;
+}
+
+.soil-plan-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.soil-plan-table th {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line);
+  color: var(--faint);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.soil-plan-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--muted);
+}
+
+.soil-plan-table tr.changed td {
+  color: var(--ink);
+}
+
+.soil-plan-table tr.changed td:nth-child(2),
+.soil-plan-table tr.changed td:nth-child(3) {
+  font-weight: 500;
+}
+
+.soil-plan-table td:first-child strong {
+  color: var(--ink);
+}
+
+.soil-plan-table td:first-child span {
+  margin-left: 6px;
+  color: var(--faint);
+  font-size: 11px;
+}
+
+.window-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.window-cell strong {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.window-cell em {
+  padding: 0;
+  color: var(--faint);
+  font-size: 11px;
+  font-style: normal;
+}
+
+.soil-plan-table em {
+  padding: 0 2px;
+  color: var(--faint);
+  font-style: normal;
+}
+
+.soil-plan-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+}
+
+@media (max-width: 680px) {
+  .manager-card {
+    padding: 15px;
+  }
+
+  .manager-card-head {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .manager-card-hint {
+    max-width: none;
+    text-align: left;
+  }
+
+  .manager-photo {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .manager-photo-preview {
+    max-height: 260px;
+  }
+
+  .manager-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .manager-form-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .manager-form-footer .primary-button {
+    width: 100%;
+  }
+
+  .soil-plan-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .soil-plan-table {
+    min-width: 360px;
+  }
+
+  .soil-plan-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .soil-plan-footer .primary-button {
+    width: 100%;
+  }
+}

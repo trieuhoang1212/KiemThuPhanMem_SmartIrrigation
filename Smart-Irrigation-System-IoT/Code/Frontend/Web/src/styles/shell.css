@@ -1,0 +1,344 @@
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+.sidebar {
+  width: 232px;
+  flex: none;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  padding: 24px 16px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px 32px;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+
+.brand span span {
+  color: var(--green);
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius);
+  color: var(--on-accent);
+  background: var(--green-fill);
+}
+
+.nav-label {
+  color: var(--faint);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  margin: 0 10px 10px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  margin-bottom: 2px;
+  border-radius: var(--radius);
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 13.5px;
+}
+
+.nav-item:hover {
+  background: var(--surface-3);
+}
+
+.nav-item.active {
+  background: var(--green-soft);
+  color: var(--green-strong);
+  font-weight: 600;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.connection-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 12px;
+}
+
+.connection-title {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.connection-card p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.connection-card button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-3);
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.connection-card button:hover {
+  border-color: var(--line-strong);
+}
+
+.pulse,
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green-fill);
+  margin-right: 7px;
+}
+
+.pulse.off {
+  background: var(--line-strong);
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  width: min(1220px, 100%);
+  margin: 0 auto;
+  padding: 0 clamp(16px, 2.6vw, 40px) 48px;
+  /* Bento co giãn theo bề rộng thật của vùng nội dung, không theo viewport. */
+  container-type: inline-size;
+  container-name: page;
+}
+
+.topbar {
+  position: relative;
+  z-index: 30;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar-crumb {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.topbar-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--green-soft);
+  color: var(--green-strong);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.topbar-mode i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.topbar-mode.manual {
+  background: var(--amber-soft);
+  color: var(--amber-ink);
+}
+
+.topbar-status {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.topbar-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green-fill);
+}
+
+.topbar-status.off {
+  color: var(--red);
+}
+
+.topbar-status.off i {
+  background: var(--red);
+}
+
+.topbar-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.topbar-clock strong {
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.topbar-clock-short {
+  display: none;
+}
+
+.mobile-brand {
+  display: none;
+}
+
+.compact-nav {
+  display: none;
+}
+
+.mobile-tabbar {
+  display: none;
+}
+
+.back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--green-strong);
+  box-shadow: var(--shadow-2);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease,
+    border-color 160ms ease;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+.back-to-top:hover {
+  border-color: var(--line-strong);
+}
+
+.back-to-top:focus-visible {
+  outline: 2px solid var(--line-strong);
+  outline-offset: 2px;
+}
+
+.status-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+}
+
+.status-card {
+  width: min(440px, 100%);
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: center;
+}
+
+.status-card strong {
+  font-size: 15px;
+}
+
+.status-card p {
+  margin: 8px 0 18px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.status-card.error {
+  border-color: var(--red-line);
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.status-card button {
+  border: 0;
+  border-radius: var(--radius);
+  padding: 8px 14px;
+  color: var(--on-accent);
+  background: var(--green-fill);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Thanh bên trái ẩn (≤1280px): ghim thanh trên và dải điều hướng
+   (Tổng quan / Phân tích / …) để đổi trang khi cuộn. */
+@media (max-width: 1280px) {
+  .content > .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 44;
+    background: var(--canvas);
+  }
+
+  .content > .compact-nav {
+    position: sticky;
+    top: 56px;
+    z-index: 43;
+    margin-top: 0;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    background: var(--canvas);
+  }
+
+  /* Cột phải còn dính thì nằm dưới cụm thanh đã ghim. */
+  .bento-col-side {
+    top: 112px;
+  }
+}

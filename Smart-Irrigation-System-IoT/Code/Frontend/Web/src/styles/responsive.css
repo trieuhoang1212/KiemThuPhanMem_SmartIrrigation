@@ -1,0 +1,503 @@
+@media (max-width: 1120px) {
+  .control-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .config-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1280px) {
+  .sidebar {
+    display: none;
+  }
+
+  .content {
+    width: 100%;
+    padding: 0 24px 78px;
+  }
+
+  .mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .mobile-brand .brand-mark {
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius);
+  }
+
+  .topbar-crumb {
+    display: none;
+  }
+
+  .compact-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+    padding-bottom: 2px;
+    overflow: visible;
+  }
+
+  .compact-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .compact-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex: none;
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .compact-nav a svg {
+    color: var(--faint);
+  }
+
+  .compact-nav a:hover {
+    border-color: var(--line-strong);
+  }
+
+  .compact-nav a.active {
+    border-color: transparent;
+    background: var(--green-soft);
+    color: var(--green-strong);
+    font-weight: 600;
+  }
+
+  .compact-nav a.active svg {
+    color: var(--green);
+  }
+}
+
+@media (max-width: 900px) {
+  /* Ô tìm kiếm cần chỗ; trạng thái cập nhật vẫn có ở banner kết nối. */
+  .topbar-status {
+    display: none;
+  }
+
+  .analysis-verdict {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .verdict-score {
+    gap: 20px;
+    padding-left: 0;
+    padding-top: 16px;
+    border-left: 0;
+    border-top: 1px solid var(--line-soft);
+  }
+}
+
+@media (max-width: 680px) {
+  .content {
+    /* Chừa chỗ cho thanh tab đáy, kể cả tai thỏ / thanh cử chỉ. */
+    padding: 0 14px calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .page-heading {
+    padding: 12px 0 12px;
+  }
+
+  .page-heading h1 {
+    font-size: 21px;
+  }
+
+  .topbar {
+    height: 50px;
+    gap: 10px;
+  }
+
+  .topbar-status {
+    display: none;
+  }
+
+  .topbar-clock-date {
+    display: none;
+  }
+
+  .topbar-clock-short {
+    display: inline;
+  }
+
+  .compact-nav {
+    display: none;
+  }
+
+  .mobile-tabbar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 45;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+    padding: 5px 8px calc(5px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow-2);
+  }
+
+  .mobile-tabbar a {
+    display: flex;
+    min-width: 0;
+    min-height: 48px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px 2px;
+    border-radius: var(--radius-lg);
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 500;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-tabbar a span {
+    overflow: hidden;
+    max-width: 100%;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mobile-tabbar a.active {
+    background: var(--green-soft);
+    color: var(--green-strong);
+    font-weight: 600;
+  }
+
+  .back-to-top {
+    display: none;
+  }
+
+  .garden-panel {
+    padding: 16px 14px 16px;
+  }
+
+  .metrics-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .metric-card {
+    padding: 13px;
+    min-height: 124px;
+  }
+
+  .metric-card > strong {
+    font-size: 21px;
+  }
+
+  .system-card {
+    grid-column: 1 / -1;
+    min-height: 0;
+  }
+
+  .moisture-card {
+    grid-column: 1 / -1;
+  }
+
+  .control-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .control-card,
+  .weather-card,
+  .tank-card,
+  .zone-config-card,
+  .activity-card {
+    padding: 15px;
+  }
+
+  .config-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .history-panel {
+    padding: 15px;
+  }
+
+  .history-panel .history-chart {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .history-panel .history-svg {
+    min-width: 640px;
+    touch-action: pan-x pan-y;
+  }
+
+  .history-scroll-hint {
+    display: inline;
+    margin-left: 4px;
+  }
+
+  .history-controls {
+    width: 100%;
+  }
+
+  .history-zone-select {
+    flex: 1;
+  }
+
+  .history-stats {
+    gap: 10px;
+  }
+
+  .history-status {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  .activity-list {
+    max-height: 300px;
+  }
+
+  .analysis-verdict {
+    padding: 18px 16px;
+  }
+
+  .verdict-title {
+    font-size: 24px;
+  }
+
+  .verdict-score {
+    gap: 16px;
+  }
+
+  .score-ring-wrap {
+    width: 88px;
+    height: 88px;
+  }
+
+  .score-ring-label strong {
+    font-size: 24px;
+  }
+
+  .analysis-chart-panel {
+    padding: 15px;
+  }
+
+  .analysis-chart-head {
+    gap: 10px;
+  }
+
+  .analysis-chart-controls {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .analysis-scroll-hint {
+    display: inline;
+    margin-left: auto;
+  }
+
+  .analysis-chart {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .analysis-chart-svg {
+    width: 640px;
+    touch-action: pan-x pan-y;
+  }
+
+  .analysis-chart-stats {
+    gap: 6px 16px;
+  }
+
+  .analysis-chart-status {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  .analysis-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fact-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .overview-panel {
+    padding: 15px;
+  }
+
+  .overview-panel .history-axis-text,
+  .overview-panel .history-threshold-text {
+    display: none;
+  }
+
+  .activity-page-card {
+    padding: 15px 14px 8px;
+  }
+
+  .activity-item {
+    display: grid;
+    grid-template-columns: 7px auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "dot time status status"
+      "dot text text link";
+    align-items: start;
+    column-gap: 8px;
+    row-gap: 2px;
+  }
+
+  .activity-item i {
+    grid-area: dot;
+  }
+
+  .activity-item time {
+    grid-area: time;
+  }
+
+  .activity-item > span {
+    grid-area: text;
+    padding-right: 8px;
+  }
+
+  .activity-status {
+    grid-area: status;
+    justify-self: end;
+  }
+
+  .activity-link {
+    grid-area: link;
+    justify-self: end;
+    margin-left: 0;
+  }
+
+  .sync-banner {
+    padding: 11px 12px;
+  }
+
+  .sync-banner-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+}
+
+/* Thanh tab đáy cần vùng chạm lớn hơn nút chuột thường. */
+@media (pointer: coarse) {
+  .mode-switch button {
+    min-height: 38px;
+    padding: 8px 14px;
+  }
+
+  .big-toggle {
+    width: 48px;
+    height: 28px;
+  }
+
+  .big-toggle i {
+    width: 24px;
+    height: 24px;
+  }
+
+  .big-toggle.on i {
+    transform: translateX(20px);
+  }
+
+  .check-row input {
+    width: 18px;
+    height: 18px;
+  }
+
+  .threshold-control input {
+    min-height: 28px;
+  }
+
+  .config-fields input {
+    min-height: 40px;
+  }
+
+  .garden-detail-actions .water-button,
+  .garden-detail-actions .ghost-button,
+  .config-accordion-toggle,
+  .config-save,
+  .primary-button,
+  .mode-warning button {
+    min-height: 40px;
+  }
+
+  .link-button {
+    min-height: 36px;
+    padding: 6px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Chế độ toàn vườn đã hiện trong thẻ điều khiển; nhường chỗ cho đồng hồ. */
+  .topbar-mode {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .topbar {
+    gap: 8px;
+  }
+
+  .topbar-clock {
+    gap: 5px;
+    padding-left: 8px;
+  }
+
+  .mobile-brand {
+    gap: 6px;
+    font-size: 15px;
+  }
+
+  .topbar-mode {
+    padding: 4px 7px;
+  }
+}
+
+@media (max-width: 340px) {
+  .topbar-clock {
+    display: none;
+  }
+}
+
+/* Nội dung hẹp: tiêu đề thẻ và tab chuyển đổi chiếm trọn bề rộng cho dễ chạm. */
+@container page (max-width: 480px) {
+  .panel-heading,
+  .overview-panel-head {
+    flex-wrap: wrap;
+  }
+
+  .overview-tab-switch {
+    width: 100%;
+  }
+
+  .overview-tab-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 8px;
+    font-size: 12.5px;
+  }
+}

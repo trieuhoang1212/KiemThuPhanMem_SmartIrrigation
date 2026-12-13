@@ -1,0 +1,32 @@
+/* Trạng thái tĩnh lặng, rõ ràng: không dùng animation lặp vô tận gây xao nhãng. */
+.connection-title .pulse:not(.off),
+.topbar-status:not(.off) i,
+.live-badge.active i,
+.live-pill i {
+  opacity: 1;
+}
+
+.live-badge.danger i {
+  opacity: 1;
+}
+
+.zone-chip.watering::before {
+  opacity: 1;
+}
+
+.zone-chip.dry::before {
+  opacity: 1;
+}
+
+.activity-item.pending i,
+.activity-item.timeout i {
+  opacity: 0.85;
+}
+
+.live-pill i {
+  flex: none;
+}
+
+.weather-card {
+  position: relative;
+}

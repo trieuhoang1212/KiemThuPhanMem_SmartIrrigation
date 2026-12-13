@@ -1,0 +1,182 @@
+/* Phản hồi chạm: nút, thẻ, ô trồng, công tắc và chip chọn. */
+.water-button,
+.primary-button,
+.ghost-button,
+.config-save,
+.status-card button,
+.connection-card button,
+.mobile-tabbar a {
+  transition:
+    transform 0.18s var(--ease-garden),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.22s ease;
+}
+
+.water-button {
+  position: relative;
+}
+
+@media (hover: hover) {
+  .water-button:hover:not(:disabled),
+  .primary-button:hover:not(:disabled),
+  .config-save:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  .ghost-button:hover:not(:disabled),
+  .connection-card button:hover,
+  .status-card button:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.water-button:active:not(:disabled),
+.primary-button:active:not(:disabled),
+.ghost-button:active:not(:disabled),
+.config-save:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+  box-shadow: none;
+}
+
+.link-button svg {
+  transition: transform 0.2s ease;
+}
+
+.link-button:hover svg {
+  transform: translateX(3px);
+}
+
+.metric-card,
+.history-metric,
+.zone-pill,
+.connection-card,
+.status-card {
+  transition:
+    transform 0.24s var(--ease-garden),
+    background-color 0.24s ease,
+    border-color 0.24s ease,
+    box-shadow 0.24s ease;
+}
+
+.metric-icon {
+  transition: transform 0.3s var(--ease-garden);
+}
+
+@media (hover: hover) {
+  .metric-card:hover {
+    border-color: var(--line-strong);
+  }
+
+  .history-metric:hover,
+  .zone-pill:hover {
+    transform: translateY(-1px);
+  }
+
+  .connection-card:hover {
+    border-color: var(--line-strong);
+  }
+}
+
+.garden-cell {
+  transition:
+    transform 0.28s var(--ease-garden),
+    border-color 0.2s ease,
+    box-shadow 0.28s ease;
+}
+
+.zone-photo img {
+  transition: transform 0.7s var(--ease-garden);
+}
+
+@media (hover: hover) {
+  .garden-cell:hover {
+    border-color: var(--line-strong);
+  }
+
+  .garden-cell:hover .zone-photo img {
+    transform: scale(1.03);
+  }
+}
+
+.garden-cell:active {
+  transform: scale(0.992);
+}
+
+.big-toggle {
+  transition:
+    background-color 0.24s ease,
+    transform 0.16s ease;
+}
+
+.big-toggle i {
+  transition:
+    transform 0.24s var(--ease-garden),
+    box-shadow 0.24s ease;
+}
+
+.big-toggle:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.mode-switch button,
+.view-switch button {
+  transition:
+    transform 0.16s var(--ease-garden),
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Chip, phân đoạn và điều hướng: nhấn xuống hơi lún. */
+.zone-pill:active,
+.history-metric:active,
+.mode-switch button:active,
+.view-switch button:active,
+.compact-nav a:active,
+.nav-item:active {
+  transform: scale(0.96);
+}
+
+.compact-nav a,
+.nav-item {
+  transition:
+    transform 0.16s var(--ease-garden),
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.mode-switch button.selected,
+.view-switch button.selected,
+.zone-pill.active,
+.history-metric.selected,
+.compact-nav a.active {
+  animation: chip-pop 0.28s var(--ease-spring);
+}
+
+.activity-list {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.activity-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.activity-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.activity-list::-webkit-scrollbar-thumb {
+  border-radius: var(--pill);
+  background: var(--line-strong);
+}
+
+.activity-list::-webkit-scrollbar-thumb:hover {
+  background: var(--faint);
+}
+
+.back-to-top:hover svg {
+  animation: arrow-hop 0.6s var(--ease-garden);
+}
