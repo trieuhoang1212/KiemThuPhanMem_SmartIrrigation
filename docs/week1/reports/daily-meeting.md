@@ -28,3 +28,25 @@ Mỗi thành viên cập nhật ngắn gọn 3 ý:
   - Hôm qua: Nhận lời mời Collaborator vào repo GitHub.
   - Hôm nay: Pull code và cài đặt môi trường theo hướng dẫn `SP1-T01`.
   - Vướng mắc: *(cập nhật nếu có)*
+
+## Ngày 2026-12-17
+- **Nguyễn Hoàng Triều (Leader):**
+  - Hôm qua: Tiếp tục hướng dẫn và theo dõi tiến độ `SP1-T01`.
+  - Hôm nay: Xác nhận hoàn thành `SP1-T01` — cả 4 thành viên đã cài được code và project trên máy tính cá nhân.
+  - Vướng mắc: Không.
+- **Nguyễn Trọng Đăng (`SP1-T01`):**
+  - Hôm qua: Tiếp tục cài đặt môi trường theo hướng dẫn `SP1-T01`.
+  - Hôm nay: Đã cài được code và project trên máy tính cá nhân (`SP1-T01`).
+  - Vướng mắc: Không.
+- **Nguyễn Quốc Huy (`SP1-T01`):**
+  - Hôm qua: Tiếp tục cài đặt môi trường theo hướng dẫn `SP1-T01`.
+  - Hôm nay: Đã cài được code và project trên máy tính cá nhân (`SP1-T01`).
+  - Vướng mắc: Không.
+- **Nguyễn Minh Chung (`SP1-T01`):**
+  - Hôm qua: Tiếp tục cài đặt môi trường theo hướng dẫn `SP1-T01`.
+  - Hôm nay: Đã cài được code và project trên máy tính cá nhân (`SP1-T01`).
+  - Vướng mắc: Không.
+- **Nguyễn Lê Gia Bảo (`SP1-T01`):**
+  - Hôm qua: Tiếp tục cài đặt môi trường theo hướng dẫn `SP1-T01`.
+  - Hôm nay: Đã cài được code và project trên máy tính cá nhân (`SP1-T01`).
+  - Vướng mắc: Không.
