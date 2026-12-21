@@ -1,5 +1,5 @@
 ﻿Sprint,Task ID,Assignee,Mục tiêu / Nội dung công việc,Start date,Due date,Status,Ghi chú
 Sprint 1,Repo Setup,Nguyễn Hoàng Triều,"Tạo repo mới, đẩy source FE & BE lên GitHub, mời đủ 4 thành viên làm Collaborators",2026-12-14,2026-12-15,Done,Repo KiemThuPhanMem_SmartIrrigation
-Sprint 1,SP1-T01,Nguyễn Hoàng Triều,"Hướng dẫn tất cả thành viên pull code, cài đặt và chạy được project FE & BE trên máy; ban hành luật chung Scrum",2026-12-15,2026-12-17,Done,Áp dụng cho cả nhóm; hoàn thành ngày 2026-12-17
-Sprint 1,Onboarding,"Đăng, Huy, Chung, Bảo","Chấp nhận Collaborator, đọc SCRUM_WORKFLOW.md, pull code về máy, cài đặt môi trường và xác nhận chạy được FE + BE",2026-12-15,2026-12-17,Done,Cả 4 thành viên đã cài được code và project trên máy tính cá nhân ngày 2026-12-17
-Sprint 1,Meeting & Report,Cả nhóm,"Cập nhật Daily Meeting hằng ngày, họp Weekly Meeting và chốt Report sau tối thứ 6",2026-12-15,2026-12-19,In Progress,Báo cáo vào thứ 7
+Sprint 1,SP1-T01,Nguyễn Hoàng Triều,"Hướng dẫn tất cả thành viên pull code, cài đặt và chạy được project FE & BE trên máy; ban hành luật chung Scrum",2026-12-15,2026-12-17,Done,Hoàn thành đúng hạn
+Sprint 1,Onboarding,"Đăng, Huy, Chung, Bảo","Chấp nhận Collaborator, đọc SCRUM_WORKFLOW.md, pull code về máy, cài đặt môi trường và xác nhận chạy được FE + BE",2026-12-15,2026-12-17,Done,4/4 thành viên chạy thành công
+Sprint 1,Meeting & Report,Cả nhóm,"Cập nhật Daily Meeting hằng ngày, họp Weekly Meeting và chốt Report sau tối thứ 6",2026-12-15,2026-12-19,Done,Đã họp tối thứ 6 (2026-12-18) để báo cáo thứ 7

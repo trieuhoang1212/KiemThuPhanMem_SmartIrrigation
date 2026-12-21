@@ -22,7 +22,7 @@
 | **Repo Setup** | Nguyễn Hoàng Triều | Tạo repo mới, đẩy source có FE & BE lên GitHub, mời đủ 4 thành viên làm Collaborators. | 2026-12-14 → 2026-12-15 | `Done` |
 | **SP1-T01** | Nguyễn Hoàng Triều (Leader) | Hướng dẫn tất cả thành viên pull code, cài đặt và chạy được project (FE & BE) trên máy; giải thích cấu trúc dự án và ban hành luật chung Scrum. | 2026-12-15 → 2026-12-17 | `Done` |
 | **Onboarding** | Đăng, Huy, Chung, Bảo | Chấp nhận Collaborator, đọc `SCRUM_WORKFLOW.md`, pull code về máy, cài đặt môi trường và xác nhận chạy được FE + BE. | 2026-12-15 → 2026-12-17 | `Done` |
-| **Meeting & Report** | Cả nhóm | Cập nhật Daily Meeting hằng ngày (`daily-meeting.md`), họp Weekly Meeting và chốt Report sau tối thứ 6. | Cả tuần | `In Progress` |
+| **Meeting & Report** | Cả nhóm | Cập nhật Daily Meeting hằng ngày (`daily-meeting.md`), họp Weekly Meeting và chốt Report sau tối thứ 6. | Cả tuần | `Done` |
 
 ---
 
@@ -30,4 +30,4 @@
 - [x] Toàn bộ 5 thành viên có tên trong mục Collaborators trên GitHub repo.
 - [x] Có tài liệu luật chung Scrum (`docs/common/SCRUM_WORKFLOW.md`) và file `week1-tasks.md` / `week1-tasks.csv`.
 - [x] Cả 4 thành viên còn lại (Đăng, Huy, Chung, Bảo) đều pull được code và chạy được project trên máy cá nhân trước hạn `2026-12-17` *(đã xác nhận 4/4 thành viên cài được code và project trên máy tính cá nhân ngày `2026-12-17`)*.
-- [ ] Có đầy đủ log `daily-meeting.md`, `weekly-meeting.md` và `sprint-report.md` sau tối thứ 6 để báo cáo vào thứ 7.
+- [x] Có đầy đủ log `daily-meeting.md`, `weekly-meeting.md` và `sprint-report.md` sau tối thứ 6 để báo cáo vào thứ 7.

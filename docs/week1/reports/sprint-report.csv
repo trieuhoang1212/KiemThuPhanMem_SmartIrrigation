@@ -1,2 +1,2 @@
 ﻿Sprint,Task ID,Assignee,Status,Commit GitHub,Testcase Key,Kết quả thực thi,Ghi chú báo cáo thứ 7
-Sprint 1,SP1-T01,Nguyễn Hoàng Triều,Done,docs/SP1-T01-scrum-workflow (9edb45e),TC-SP1-T01-01,Pass,"2026-12-17: Cả 4 thành viên (Đăng, Huy, Chung, Bảo) đã cài được code và project trên máy tính cá nhân; tổng hợp báo cáo thứ 7 sau tối thứ 6"
+Sprint 1,SP1-T01,Nguyễn Hoàng Triều,Done,docs/SP1-T01-scrum-workflow (9edb45e),TC-SP1-T01-01,Pass,"5/5 máy pull code và chạy được project; hạn chế: chưa hiểu sâu cốt lõi trong code, cải thiện ở Sprint 2"
