@@ -25,11 +25,11 @@
 
 | Task ID | Người phụ trách (Assignee) | Branch riêng | Phạm vi Endpoint (Tổng: 22) | Thời gian | Trạng thái |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **SP2-T01** | Nguyễn Hoàng Triều (Leader) | `feat/SP2-T01-postman-health-config` | **Health & Garden Config (4 endpoints):** `GET /api/health`, `GET /api/config`, `GET /api/devices/:deviceId/config`, `GET .../config/changes` *(+ review & gộp chung)* | 2026-12-21 → 2026-12-25 | `To Do` |
-| **SP2-T02** | Nguyễn Trọng Đăng | `feat/SP2-T02-postman-soil-advice` | **Soil, Rain & Advice (5 endpoints):** `PUT .../config/soil`, `PUT .../config/rain`, `GET .../config/advice`, `POST .../config/advice/apply`, `GET .../config/zones/:zoneId/advice` | 2026-12-21 → 2026-12-25 | `To Do` |
-| **SP2-T03** | Nguyễn Quốc Huy | `feat/SP2-T03-postman-zones` | **Quản lý Zone & Ảnh (3 endpoints):** `PUT .../config/zones/:zoneId`, `POST .../config/zones/:zoneId/photo`, `DELETE .../config/zones/:zoneId/photo` | 2026-12-21 → 2026-12-25 | `To Do` |
-| **SP2-T04** | Nguyễn Minh Chung | `feat/SP2-T04-postman-telemetry-cmd` | **Telemetry, Tưới & Lệnh bơm (6 endpoints):** `GET .../telemetry/latest`, `GET .../telemetry/history`, `GET .../watering`, `DELETE .../history`, `GET .../commands`, `POST .../commands` | 2026-12-21 → 2026-12-25 | `To Do` |
-| **SP2-T05** | Nguyễn Lê Gia Bảo | `feat/SP2-T05-postman-push` | **Push Notifications (4 endpoints):** `GET .../push-tokens`, `POST .../push-tokens`, `DELETE .../push-tokens`, `POST .../notifications/test` | 2026-12-21 → 2026-12-25 | `To Do` |
+| **SP2-T01** | Nguyễn Hoàng Triều (Leader) | `feat/SP2-T01-postman-health-config` | **Health & Garden Config (4 endpoints):** `GET /api/health`, `GET /api/config`, `GET /api/devices/:deviceId/config`, `GET .../config/changes` *(+ review & gộp chung)* | 2026-12-21 → 2026-12-23 | `To Do` |
+| **SP2-T02** | Nguyễn Trọng Đăng | `feat/SP2-T02-postman-soil-advice` | **Soil, Rain & Advice (5 endpoints):** `PUT .../config/soil`, `PUT .../config/rain`, `GET .../config/advice`, `POST .../config/advice/apply`, `GET .../config/zones/:zoneId/advice` | 2026-12-21 → 2026-12-23 | `To Do` |
+| **SP2-T03** | Nguyễn Quốc Huy | `feat/SP2-T03-postman-zones` | **Quản lý Zone & Ảnh (3 endpoints):** `PUT .../config/zones/:zoneId`, `POST .../config/zones/:zoneId/photo`, `DELETE .../config/zones/:zoneId/photo` | 2026-12-21 → 2026-12-23 | `To Do` |
+| **SP2-T04** | Nguyễn Minh Chung | `feat/SP2-T04-postman-telemetry-cmd` | **Telemetry, Tưới & Lệnh bơm (6 endpoints):** `GET .../telemetry/latest`, `GET .../telemetry/history`, `GET .../watering`, `DELETE .../history`, `GET .../commands`, `POST .../commands` | 2026-12-21 → 2026-12-23 | `To Do` |
+| **SP2-T05** | Nguyễn Lê Gia Bảo | `feat/SP2-T05-postman-push` | **Push Notifications (4 endpoints):** `GET .../push-tokens`, `POST .../push-tokens`, `DELETE .../push-tokens`, `POST .../notifications/test` | 2026-12-21 → 2026-12-23 | `To Do` |
 
 ---
 

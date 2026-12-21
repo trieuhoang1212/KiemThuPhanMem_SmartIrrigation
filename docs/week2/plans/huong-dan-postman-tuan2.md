@@ -66,4 +66,4 @@ Mỗi endpoint cần ít nhất **1 case thành công** và **1 case lỗi (vali
    ```
    *(Thay `SP2-T0x` bằng mã task của bạn, ví dụ `[SP2-T02]`)*
 2. Cập nhật 3 câu hỏi ngắn vào [daily-meeting.md](../reports/daily-meeting.md) hằng ngày.
-3. Hoàn thành trước **tối thứ 6 (`2026-12-25`)** để Leader tổng hợp vào báo cáo ngày thứ 7.
+3. **Hạn chót làm Endpoint & Postman:** Hoàn thành toàn bộ trước **hết thứ 4 (`2026-12-23`)**. Sau tối thứ 6 (`2026-12-25`) Leader tổng hợp báo cáo cho ngày thứ 7.
