@@ -19,7 +19,7 @@ Mỗi thành viên cập nhật ngắn gọn 3 ý hằng ngày:
 - **Nguyễn Quốc Huy (`SP2-T03`):**
   - Hôm qua: Hoàn thành chạy project Tuần 1.
   - Hôm nay: Tạo branch `feat/SP2-T03-postman-zones`, đọc `zones.ts` và add 3 endpoint Zone & Photo vào Postman.
-  - Vướng mắc: *(cập nhật nếu có)*
+  - Vướng mắc: Không.
 - **Nguyễn Minh Chung (`SP2-T04`):**
   - Hôm qua: Hoàn thành chạy project Tuần 1.
   - Hôm nay: Tạo branch `feat/SP2-T04-postman-telemetry-cmd`, đọc `telemetry.ts` & `commands.ts`, add 6 endpoint Telemetry & Commands vào Postman.
@@ -28,3 +28,9 @@ Mỗi thành viên cập nhật ngắn gọn 3 ý hằng ngày:
   - Hôm qua: Hoàn thành chạy project Tuần 1.
   - Hôm nay: Tạo branch `feat/SP2-T05-postman-push`, đọc `push.ts` và add 4 endpoint Push Notifications vào Postman.
   - Vướng mắc: *(cập nhật nếu có)*
+
+## Ngày 2026-12-23
+- **Nguyễn Quốc Huy (`SP2-T03`):**
+  - Hôm qua: Đọc sâu code `zones.ts`, `domain.ts`, `uploads.ts`, `zone-settings-repository.ts`, `zone-profile-repository.ts` (`SP2-T03`).
+  - Hôm nay: Hoàn thành Postman collection `SP2-T03-zones.postman_collection.json`, thực thi 24/24 testcase Pass (49/49 assertions) cho 3 endpoint Quản lý Zone & Ảnh, khôi phục nguyên trạng `T001`, cập nhật `week2-tasks.md` và commit trên nhánh `feat/SP2-T03-postman-zones` (`SP2-T03`).
+  - Vướng mắc: Không (lưu ý `zoneId` hợp lệ trong code là `T001`..`T006` thay vì `zone-1`).

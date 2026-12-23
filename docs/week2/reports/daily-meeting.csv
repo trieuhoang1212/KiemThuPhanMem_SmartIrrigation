@@ -1,6 +1,7 @@
 ﻿Ngày,Thành viên,Vai trò,Hôm qua làm gì,Hôm nay làm gì,Vướng mắc (Blocker)
 2026-12-21,Nguyễn Hoàng Triều,Leader,"Tổng kết Sprint 1 (SP1-T01), họp chốt hạn chế cần đọc sâu code Backend","Chia đều 22 endpoint cho 5 thành viên, làm SP2-T01 trên feat/SP2-T01-postman-health-config",Không
 2026-12-21,Nguyễn Trọng Đăng,Thành viên,Hoàn thành chạy project Tuần 1,"Tạo branch feat/SP2-T02-postman-soil-advice, đọc config.ts và add 5 endpoint Soil/Rain/Advice vào Postman",
-2026-12-21,Nguyễn Quốc Huy,Thành viên,Hoàn thành chạy project Tuần 1,"Tạo branch feat/SP2-T03-postman-zones, đọc zones.ts và add 3 endpoint Zone & Photo vào Postman",
+2026-12-21,Nguyễn Quốc Huy,Thành viên,Hoàn thành chạy project Tuần 1,"Tạo branch feat/SP2-T03-postman-zones, đọc zones.ts và add 3 endpoint Zone & Photo vào Postman",Không
 2026-12-21,Nguyễn Minh Chung,Thành viên,Hoàn thành chạy project Tuần 1,"Tạo branch feat/SP2-T04-postman-telemetry-cmd, đọc telemetry.ts & commands.ts, add 6 endpoint vào Postman",
 2026-12-21,Nguyễn Lê Gia Bảo,Thành viên,Hoàn thành chạy project Tuần 1,"Tạo branch feat/SP2-T05-postman-push, đọc push.ts và add 4 endpoint Push Notifications vào Postman",
+2026-12-23,Nguyễn Quốc Huy,Thành viên,"Đọc sâu code zones.ts, domain.ts, uploads.ts, zone-settings-repository.ts, zone-profile-repository.ts (SP2-T03)","Hoàn thành Postman collection SP2-T03-zones.postman_collection.json, chạy 24/24 testcase Pass, khôi phục T001, cập nhật docs/week2 và commit trên feat/SP2-T03-postman-zones (SP2-T03)","Không (zoneId hợp lệ là T001..T006 thay vì zone-1)"

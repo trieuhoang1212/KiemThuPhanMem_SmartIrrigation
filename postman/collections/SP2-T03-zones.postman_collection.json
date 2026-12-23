@@ -1,0 +1,1219 @@
+{
+  "info": {
+    "name": "SP2-T03 - Zones & Photos",
+    "description": "Postman Collection v2.1 cho nhiệm vụ SP2-T03 (Nguyễn Quốc Huy) — 3 endpoint quản lý Zone & Ảnh trong Smart-Irrigation-System-IoT/Code/Backend/src/http/routes/zones.ts:\n1. PUT /api/devices/:deviceId/config/zones/:zoneId\n2. POST /api/devices/:deviceId/config/zones/:zoneId/photo (binary raw: image/jpeg, image/png, image/webp, tối đa 4mb)\n3. DELETE /api/devices/:deviceId/config/zones/:zoneId/photo\n\nLưu ý: zoneId hợp lệ trong domain.ts là T001..T006 (không phải zone-1). Sau khi chạy toàn bộ collection, nhớ khôi phục lại cấu hình gốc của T001 nếu chạy trên DB thật.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3001"
+    },
+    {
+      "key": "deviceId",
+      "value": "esp32-garden-01"
+    },
+    {
+      "key": "zoneId",
+      "value": "T001"
+    }
+  ],
+  "item": [
+    {
+      "name": "TC-SP2-T03-01 - PUT Zone (Happy path & 404)",
+      "item": [
+        {
+          "name": "TC-SP2-T03-01A - PUT Zone - Full valid update",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns updated zone setting and profile', () => {",
+                  "  pm.expect(body.zoneId).to.eql('T001');",
+                  "  pm.expect(body.threshold).to.eql(55);",
+                  "  pm.expect(body.stopThreshold).to.eql(75);",
+                  "  pm.expect(body.flowLitersPerHour).to.eql(60);",
+                  "  pm.expect(body.targetLiters).to.eql(1.5);",
+                  "  pm.expect(body.profile).to.be.an('object');",
+                  "  pm.expect(body.profile.name).to.eql('Rau muống test');",
+                  "  pm.expect(body.profile.description).to.eql('Chậu ẩm liên tục');",
+                  "  pm.expect(body.profile.group).to.eql('Rau ăn lá');",
+                  "  pm.expect(body.profile.plantedAt).to.eql(1766000000000);",
+                  "  pm.expect(body.profile.harvestDays).to.eql(30);",
+                  "  pm.expect(body.profile.notes).to.eql('Kiểm thử SP2-T03');",
+                  "});",
+                  "pm.test('Sync flags are booleans', () => {",
+                  "  pm.expect(body.appliedRemotely).to.be.a('boolean');",
+                  "  pm.expect(body.stopSynced).to.be.a('boolean');",
+                  "  pm.expect(body.targetSynced).to.be.a('boolean');",
+                  "  pm.expect(body.flowSynced).to.be.a('boolean');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threshold\": 55,\n  \"stopThreshold\": 75,\n  \"flowLitersPerHour\": 60,\n  \"targetLiters\": 1.5,\n  \"name\": \"Rau muống test\",\n  \"crop\": \"Chậu ẩm liên tục\",\n  \"group\": \"Rau ăn lá\",\n  \"plantedAt\": 1766000000000,\n  \"harvestDays\": 30,\n  \"notes\": \"Kiểm thử SP2-T03\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/{{zoneId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "{{deviceId}}",
+                "config",
+                "zones",
+                "{{zoneId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-SP2-T03-01B - PUT Zone - Clamp threshold & auto-raise stopThreshold",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('threshold clamped to 90 and stopThreshold raised to 100', () => {",
+                  "  pm.expect(body.threshold).to.eql(90);",
+                  "  pm.expect(body.stopThreshold).to.eql(100);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threshold\": 95\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/{{zoneId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "{{deviceId}}",
+                "config",
+                "zones",
+                "{{zoneId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-SP2-T03-01C - PUT Zone - Invalid zoneId (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Error is Zone not found', () => {",
+                  "  pm.expect(pm.response.json().error).to.eql('Zone not found');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threshold\": 50\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/zone-1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "{{deviceId}}",
+                "config",
+                "zones",
+                "zone-1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-SP2-T03-01D - PUT Zone - Invalid deviceId (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Error is Device not found', () => {",
+                  "  pm.expect(pm.response.json().error).to.eql('Device not found');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threshold\": 50\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/devices/no-such-device/config/zones/{{zoneId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "no-such-device",
+                "config",
+                "zones",
+                "{{zoneId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TC-SP2-T03-02 - PUT Zone (Validate threshold & irrigation)",
+      "item": [
+        {
+          "name": "TC-SP2-T03-02A - PUT Zone - Empty body (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Error is No configuration fields provided', () => {",
+                  "  pm.expect(pm.response.json().error).to.eql('No configuration fields provided');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/{{zoneId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "{{deviceId}}",
+                "config",
+                "zones",
+                "{{zoneId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-SP2-T03-02B - PUT Zone - Non-numeric threshold (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Error is threshold must be a number', () => {",
+                  "  pm.expect(pm.response.json().error).to.eql('threshold must be a number');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threshold\": \"abc\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/{{zoneId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "{{deviceId}}",
+                "config",
+                "zones",
+                "{{zoneId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-SP2-T03-02C - PUT Zone - stopThreshold gap < 10 (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Error mentions stopThreshold must be between 70 and 100', () => {",
+                  "  pm.expect(pm.response.json().error).to.include('stopThreshold must be between 70 and 100');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threshold\": 60,\n  \"stopThreshold\": 65\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/{{zoneId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "{{deviceId}}",
+                "config",
+                "zones",
+                "{{zoneId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-SP2-T03-02D - PUT Zone - Non-integer flowLitersPerHour (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Error is flowLitersPerHour must be an integer', () => {",
+                  "  pm.expect(pm.response.json().error).to.eql('flowLitersPerHour must be an integer');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"flowLitersPerHour\": 48.5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/{{zoneId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "{{deviceId}}",
+                "config",
+                "zones",
+                "{{zoneId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-SP2-T03-02E - PUT Zone - targetLiters out of range (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Error is targetLiters must be between 0.1 and 20', () => {",
+                  "  pm.expect(pm.response.json().error).to.eql('targetLiters must be between 0.1 and 20');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"targetLiters\": 25\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/{{zoneId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "{{deviceId}}",
+                "config",
+                "zones",
+                "{{zoneId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-SP2-T03-02F - PUT Zone - Run time out of 10..600s (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Error mentions run time between 10 and 600 seconds', () => {",
+                  "  pm.expect(pm.response.json().error).to.include('run time between 10 and 600 seconds');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"flowLitersPerHour\": 200,\n  \"targetLiters\": 0.1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/{{zoneId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "{{deviceId}}",
+                "config",
+                "zones",
+                "{{zoneId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TC-SP2-T03-03 - PUT Zone (Validate crop profile)",
+      "item": [
+        {
+          "name": "TC-SP2-T03-03A - PUT Zone - Blank name (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Error is name must be 1-60 characters', () => {",
+                  "  pm.expect(pm.response.json().error).to.eql('name must be 1-60 characters');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"   \"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/{{zoneId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "{{deviceId}}",
+                "config",
+                "zones",
+                "{{zoneId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-SP2-T03-03B - PUT Zone - crop > 160 chars (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Error is crop must be at most 160 characters', () => {",
+                  "  pm.expect(pm.response.json().error).to.eql('crop must be at most 160 characters');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"crop\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/{{zoneId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "{{deviceId}}",
+                "config",
+                "zones",
+                "{{zoneId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-SP2-T03-03C - PUT Zone - Unsupported group (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Error is group is not supported', () => {",
+                  "  pm.expect(pm.response.json().error).to.eql('group is not supported');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"group\": \"Cây không hợp lệ\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/{{zoneId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "{{deviceId}}",
+                "config",
+                "zones",
+                "{{zoneId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-SP2-T03-03D - PUT Zone - harvestDays out of 1..365 (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Error is harvestDays must be an integer from 1 to 365', () => {",
+                  "  pm.expect(pm.response.json().error).to.eql('harvestDays must be an integer from 1 to 365');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"harvestDays\": 400\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/{{zoneId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "{{deviceId}}",
+                "config",
+                "zones",
+                "{{zoneId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-SP2-T03-03E - PUT Zone - Negative plantedAt (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Error is plantedAt must be a timestamp or null', () => {",
+                  "  pm.expect(pm.response.json().error).to.eql('plantedAt must be a timestamp or null');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"plantedAt\": -1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/{{zoneId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "{{deviceId}}",
+                "config",
+                "zones",
+                "{{zoneId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TC-SP2-T03-04 - POST Zone Photo",
+      "item": [
+        {
+          "name": "TC-SP2-T03-04A - POST Photo - Upload PNG (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('photoUrl points to PNG upload or HTTPS URL', () => {",
+                  "  pm.expect(body.photoUrl).to.be.a('string');",
+                  "  pm.expect(body.photoUrl).to.match(/^(\\/uploads\\/esp32-garden-01-T001-.*\\.png|https:\\/\\/.*\\.png.*)$/);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "image/png"
+              }
+            ],
+            "body": {
+              "mode": "file",
+              "file": {
+                "src": "postman/fixtures/sample-zone.png"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/{{zoneId}}/photo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "{{deviceId}}",
+                "config",
+                "zones",
+                "{{zoneId}}",
+                "photo"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-SP2-T03-04B - POST Photo - Upload JPEG (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('photoUrl ends with .jpg', () => {",
+                  "  pm.expect(body.photoUrl).to.be.a('string');",
+                  "  pm.expect(body.photoUrl).to.match(/\\.jpg(\\?.*)?$/);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "image/jpeg"
+              }
+            ],
+            "body": {
+              "mode": "file",
+              "file": {
+                "src": "postman/fixtures/sample-zone.jpg"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/{{zoneId}}/photo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "{{deviceId}}",
+                "config",
+                "zones",
+                "{{zoneId}}",
+                "photo"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-SP2-T03-04C - POST Photo - Upload WebP (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('photoUrl ends with .webp', () => {",
+                  "  pm.expect(body.photoUrl).to.be.a('string');",
+                  "  pm.expect(body.photoUrl).to.match(/\\.webp(\\?.*)?$/);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "image/webp"
+              }
+            ],
+            "body": {
+              "mode": "file",
+              "file": {
+                "src": "postman/fixtures/sample-zone.webp"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/{{zoneId}}/photo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "{{deviceId}}",
+                "config",
+                "zones",
+                "{{zoneId}}",
+                "photo"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-SP2-T03-04D - POST Photo - Unsupported GIF type (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Error is Photo must be a JPEG, PNG or WebP image', () => {",
+                  "  pm.expect(pm.response.json().error).to.eql('Photo must be a JPEG, PNG or WebP image');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "image/gif"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "GIF89a"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/{{zoneId}}/photo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "{{deviceId}}",
+                "config",
+                "zones",
+                "{{zoneId}}",
+                "photo"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-SP2-T03-04E - POST Photo - Empty PNG body (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Error is Photo must be a JPEG, PNG or WebP image', () => {",
+                  "  pm.expect(pm.response.json().error).to.eql('Photo must be a JPEG, PNG or WebP image');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "image/png"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/{{zoneId}}/photo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "{{deviceId}}",
+                "config",
+                "zones",
+                "{{zoneId}}",
+                "photo"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-SP2-T03-04F - POST Photo - Invalid zoneId (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Error is Zone not found', () => {",
+                  "  pm.expect(pm.response.json().error).to.eql('Zone not found');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "image/png"
+              }
+            ],
+            "body": {
+              "mode": "file",
+              "file": {
+                "src": "postman/fixtures/sample-zone.png"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/zone-1/photo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "{{deviceId}}",
+                "config",
+                "zones",
+                "zone-1",
+                "photo"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TC-SP2-T03-05 - DELETE Zone Photo",
+      "item": [
+        {
+          "name": "TC-SP2-T03-05A - DELETE Photo - Success (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('photoUrl is null', () => {",
+                  "  pm.expect(pm.response.json().photoUrl).to.be.null;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/{{zoneId}}/photo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "{{deviceId}}",
+                "config",
+                "zones",
+                "{{zoneId}}",
+                "photo"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-SP2-T03-05B - DELETE Photo - Invalid zoneId (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Error is Zone not found', () => {",
+                  "  pm.expect(pm.response.json().error).to.eql('Zone not found');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/zone-1/photo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "{{deviceId}}",
+                "config",
+                "zones",
+                "zone-1",
+                "photo"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-SP2-T03-05C - DELETE Photo - Invalid deviceId (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Error is Device not found', () => {",
+                  "  pm.expect(pm.response.json().error).to.eql('Device not found');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/devices/no-such-device/config/zones/{{zoneId}}/photo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "no-such-device",
+                "config",
+                "zones",
+                "{{zoneId}}",
+                "photo"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
