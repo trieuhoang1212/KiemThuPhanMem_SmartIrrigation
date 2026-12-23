@@ -1,0 +1,134 @@
+{
+  "info": {
+    "_postman_id": "f4af5941-e19b-4bfb-b683-1362d7f027f3",
+    "name": "SP2-T02 - Soil & Advice",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60844348",
+    "_collection_link": "https://go.postman.co/collection/60844348-f4af5941-e19b-4bfb-b683-1362d7f027f3?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01 - Update Soil Config",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n\"soil\": \"loamy\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/soil",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "devices", "{{deviceId}}", "config", "soil"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "02 - Update Rain Config",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"threshold\": null\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/rain",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "devices", "{{deviceId}}", "config", "rain"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "03 - Get Advice",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/advice",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "devices", "{{deviceId}}", "config", "advice"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "04 - Apply Advice",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/advice/apply",
+          "host": ["{{baseUrl}}"],
+          "path": [
+            "api",
+            "devices",
+            "{{deviceId}}",
+            "config",
+            "advice",
+            "apply"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "05 - Get Zone Advice",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/{{zoneId}}/advice",
+          "host": ["{{baseUrl}}"],
+          "path": [
+            "api",
+            "devices",
+            "{{deviceId}}",
+            "config",
+            "zones",
+            "{{zoneId}}",
+            "advice"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
