@@ -4,3 +4,13 @@
 2026-12-21,Nguyễn Quốc Huy,Thành viên,Hoàn thành chạy project Tuần 1,"Tạo branch feat/SP2-T03-postman-zones, đọc zones.ts và add 3 endpoint Zone & Photo vào Postman",
 2026-12-21,Nguyễn Minh Chung,Thành viên,Hoàn thành chạy project Tuần 1,"Tạo branch feat/SP2-T04-postman-telemetry-cmd, đọc telemetry.ts & commands.ts, add 6 endpoint vào Postman",
 2026-12-21,Nguyễn Lê Gia Bảo,Thành viên,Hoàn thành chạy project Tuần 1,"Tạo branch feat/SP2-T05-postman-push, đọc push.ts và add 4 endpoint Push Notifications vào Postman",
+2026-12-23,Nguyễn Hoàng Triều,Leader,"Rà soát kế hoạch Sprint 2 và môi trường Backend","Hoàn thành SP2-T01 trên branch feat/SP2-T01-postman-health-config: export Postman collection/env và chạy Pass 8/8 testcase (TC-SP2-T01-01..08)",Không
+2026-12-23,Nguyễn Trọng Đăng,Thành viên,"Đọc config.ts, garden-settings-repository.ts (SP2-T02)","Push 5 request Postman lên feat/SP2-T02-postman-soil-advice đúng hạn 13:21","Thiếu case Pass/Fail, thiếu pm.test, sai folder Postman/, body soil/threshold lỗi, chưa cập nhật docs"
+2026-12-23,Nguyễn Quốc Huy,Thành viên,"Đọc sâu zones.ts, domain.ts, uploads.ts (SP2-T03)","Hoàn thành SP2-T03-zones.postman_collection.json, chạy 24/24 Pass (49/49 assertions), push đúng hạn 17:01",Không
+2026-12-23,Nguyễn Minh Chung,Thành viên,"Đã hoàn thành và push SP2-T04 sớm ngày 2026-12-22 (9/9 Pass)","Giữ nguyên bài nộp trên feat/SP2-T04-postman-telemetry-cmd","Thiếu case 200 DELETE history, 202 POST commands, case lỗi watering/commands, pm.test và daily-meeting"
+2026-12-23,Nguyễn Lê Gia Bảo,Thành viên,"Đọc push.ts (SP2-T05)","Không nộp kịp hạn 2026-12-23 do ốm nhập viện; xin Leader nộp bù ngày 2026-12-24","Ốm nhập viện từ 2026-12-23"
+2026-12-24,Nguyễn Hoàng Triều,Leader,"Hoàn thành SP2-T01 tại local ngày 2026-12-23 (8/8 Pass)","Kiểm tra cả 5 nhánh sau deadline, ghi nhận Bảo ốm nộp bù, commit SP2-T01 (1b9a1e6) và tổng hợp vào SP2","SP2-T02/04/05 cần bổ sung trước khi gộp đủ 22 endpoint"
+2026-12-24,Nguyễn Trọng Đăng,Thành viên,"Đã push SP2-T02 đúng hạn 2026-12-23","Chờ bổ sung testcase Pass/Fail, sửa body soil/threshold, thêm pm.test, đổi Postman/ -> postman/ và cập nhật docs","Cần bổ sung theo review"
+2026-12-24,Nguyễn Quốc Huy,Thành viên,"Hoàn thành SP2-T03 đúng hạn 2026-12-23 (24/24 Pass)","Sẵn sàng chờ Leader review và merge",Không
+2026-12-24,Nguyễn Minh Chung,Thành viên,"Đã nộp SP2-T04 từ 2026-12-22 (9/9 Pass)","Chờ bổ sung thêm case happy/error còn thiếu, pm.test và cập nhật Status/daily-meeting","Cần bổ sung nhẹ theo review"
+2026-12-24,Nguyễn Lê Gia Bảo,Thành viên,"Ốm nhập viện ngày 2026-12-23, xin phép gia hạn sang 2026-12-24","Nộp bù SP2-T05 lúc 09:38 (8866435): 8 request + pm.test + SP2-T05-push-testcases.md","Trễ 1 ngày có phép; testcase đang Pending chưa chạy thực tế; branch tách từ main"

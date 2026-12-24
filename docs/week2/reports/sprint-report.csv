@@ -1,6 +1,6 @@
 ﻿Sprint,Task ID,Assignee,Status,Commit GitHub,Testcase Key,Kết quả thực thi,Ghi chú báo cáo thứ 7
-Sprint 2,SP2-T01,Nguyễn Hoàng Triều,To Do,,TC-SP2-T01-01..04,Pending,Tổng hợp sau tối thứ 6 (2026-12-25)
-Sprint 2,SP2-T02,Nguyễn Trọng Đăng,To Do,,TC-SP2-T02-01..05,Pending,Tổng hợp sau tối thứ 6 (2026-12-25)
-Sprint 2,SP2-T03,Nguyễn Quốc Huy,To Do,,TC-SP2-T03-01..05,Pending,Tổng hợp sau tối thứ 6 (2026-12-25)
-Sprint 2,SP2-T04,Nguyễn Minh Chung,To Do,,TC-SP2-T04-01..06,Pending,Tổng hợp sau tối thứ 6 (2026-12-25)
-Sprint 2,SP2-T05,Nguyễn Lê Gia Bảo,To Do,,TC-SP2-T05-01..04,Pending,Tổng hợp sau tối thứ 6 (2026-12-25)
+Sprint 2,SP2-T01,Nguyễn Hoàng Triều,Done,feat/SP2-T01-postman-health-config (1b9a1e6),TC-SP2-T01-01..08,Pass (8/8),"Hoàn thành đúng hạn 2026-12-23 (8/8 Pass); đã commit 1b9a1e6 & tổng hợp vào SP2"
+Sprint 2,SP2-T02,Nguyễn Trọng Đăng,In Progress,feat/SP2-T02-postman-soil-advice (0f81104),TC-SP2-T02-01..05,Chưa chạy / Thiếu,"Nộp đúng hạn 2026-12-23 nhưng thiếu case lỗi/thành công, thiếu pm.test, sai folder Postman/, body soil=loamy sai"
+Sprint 2,SP2-T03,Nguyễn Quốc Huy,Done,feat/SP2-T03-postman-zones (465f37c),TC-SP2-T03-01..05,Pass (24/24),"Đạt chuẩn đầy đủ và đúng hạn 2026-12-23 (49/49 assertions Pass, đã cập nhật docs)"
+Sprint 2,SP2-T04,Nguyễn Minh Chung,Testing,feat/SP2-T04-postman-telemetry-cmd (9b80fee),TC-SP2-T04-01..06,Pass (9/9),"Nộp sớm 2026-12-22 (9/9 Pass); cần bổ sung case 200 DELETE history, 202 POST commands, case lỗi watering/commands & pm.test"
+Sprint 2,SP2-T05,Nguyễn Lê Gia Bảo,In Progress,feat/SP2-T05-postman-push (8866435),TC-SP2-T05-01..04,Pending (0/8),"Ốm nhập viện 2026-12-23 xin nộp bù 2026-12-24 (trễ 1 ngày có phép); đã có 8 request + pm.test nhưng testcase đang Pending chưa chạy thực tế"
