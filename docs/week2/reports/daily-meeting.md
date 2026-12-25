@@ -72,3 +72,11 @@ Mỗi thành viên cập nhật ngắn gọn 3 ý hằng ngày:
   - Hôm qua: Ốm nhập viện (`2026-12-23`), xin gia hạn sang `2026-12-24`.
   - Hôm nay: Nộp bù lúc `09:38` trên nhánh `feat/SP2-T05-postman-push` (commit `8866435`: collection `SP2-T05-push.postman_collection.json` 8 request + `pm.test`, kèm `SP2-T05-push-testcases.md`).
   - Vướng mắc: Trễ 1 ngày do ốm nhập viện; 8 testcase trong `SP2-T05-push-testcases.md` hiện vẫn `Pending` (chưa chạy thực tế trên Backend/Postman) và branch đang tách từ `main` nên thiếu `docs/week2/`.
+
+## Ngày 2026-12-25 *(Tối thứ 6 — Chốt Sprint 2)*
+- **Nguyễn Hoàng Triều (Leader - `SP2-T01`):**
+  - Hôm qua: Kiểm tra toàn bộ 5 nhánh sau deadline `2026-12-23`, ghi nhận tình trạng nộp bù của Bảo và các điểm cần bổ sung.
+  - Hôm nay: Gộp tất cả 5 nhánh (`SP2-T01` → `SP2-T05`) vào nhánh `SP2` (gom đủ 5 collection / 22 API endpoints vào `postman/collections/`), lập `weekly-meeting.md`, `sprint-report.md` và cập nhật `sprint-report.csv` để báo cáo thầy vào thứ 7 (`2026-12-26`).
+  - Vướng mắc: Tối thứ 6 **không tổ chức họp nhóm chung được** (chưa hẹn được lịch họp chung); do đó **chưa biết chắc mọi người đã nắm rõ hết những gì mình làm khi nhận task hay chưa**.
+- **Nguyễn Trọng Đăng (`SP2-T02`), Nguyễn Quốc Huy (`SP2-T03`), Nguyễn Minh Chung (`SP2-T04`), Nguyễn Lê Gia Bảo (`SP2-T05`):**
+  - Ghi nhận chung: Đã gộp toàn bộ phần đã đẩy trên nhánh từng thành viên về `SP2` (`SP2-T03` đạt `24/24 Pass`; `SP2-T04` `9/9 Pass`; `SP2-T02` và `SP2-T05` vẫn giữ nguyên hiện trạng từ repo ngày `2026-12-23`/`2026-12-24` chưa có commit bổ sung mới và tối thứ 6 chưa họp rà soát trực tiếp được).

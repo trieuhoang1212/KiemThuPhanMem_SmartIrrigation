@@ -34,7 +34,7 @@
 ---
 
 ## 3. Tiêu chí hoàn thành Tuần 2 (Definition of Done)
-- [ ] Cả **5/5 thành viên** đều có branch riêng tách từ `main` và có commit đẩy lên GitHub đúng format `[SP2-T0x]`.
-- [ ] Đủ 22 endpoint Backend được đưa vào Postman kèm biến môi trường (`baseUrl`, `deviceId`, `zoneId`).
-- [ ] Mỗi task có đầy đủ Testcase Key (`TC-SP2-T0x-xx`) và kết quả thực thi (`Pass`/`Fail`).
-- [ ] Hoàn thành `daily-meeting.md`, `weekly-meeting.md` và `sprint-report.csv` sau tối thứ 6 để báo cáo thứ 7.
+- [x] Cả **5/5 thành viên** đều có branch riêng và có commit đẩy lên GitHub đúng format `[SP2-T0x]` (đã gộp cả 5 nhánh về `SP2` ngày `2026-12-25`).
+- [x] Đủ 22 endpoint Backend được đưa vào Postman kèm biến môi trường (`baseUrl`, `deviceId`, `zoneId`) trên nhánh `SP2` (`5` collections, `54` requests).
+- [ ] Mỗi task có đầy đủ Testcase Key (`TC-SP2-T0x-xx`) và kết quả thực thi (`Pass`/`Fail`) *(đã chạy `Pass` cho `SP2-T01` 8/8, `SP2-T03` 24/24, `SP2-T04` 9/9; còn `SP2-T02` chưa chạy/thiếu case và `SP2-T05` đang `Pending`)*.
+- [x] Hoàn thành `daily-meeting.md`, `weekly-meeting.md`, `sprint-report.md` và `sprint-report.csv` tối thứ 6 (`2026-12-25`) để báo cáo thứ 7 *(trong đó `weekly-meeting.md` ghi nhận thực tế tối thứ 6 chưa hẹn được họp nhóm chung)*.

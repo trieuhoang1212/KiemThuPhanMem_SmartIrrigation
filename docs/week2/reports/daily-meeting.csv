@@ -14,3 +14,8 @@
 2026-12-24,Nguyễn Quốc Huy,Thành viên,"Hoàn thành SP2-T03 đúng hạn 2026-12-23 (24/24 Pass)","Sẵn sàng chờ Leader review và merge",Không
 2026-12-24,Nguyễn Minh Chung,Thành viên,"Đã nộp SP2-T04 từ 2026-12-22 (9/9 Pass)","Chờ bổ sung thêm case happy/error còn thiếu, pm.test và cập nhật Status/daily-meeting","Cần bổ sung nhẹ theo review"
 2026-12-24,Nguyễn Lê Gia Bảo,Thành viên,"Ốm nhập viện ngày 2026-12-23, xin phép gia hạn sang 2026-12-24","Nộp bù SP2-T05 lúc 09:38 (8866435): 8 request + pm.test + SP2-T05-push-testcases.md","Trễ 1 ngày có phép; testcase đang Pending chưa chạy thực tế; branch tách từ main"
+2026-12-25,Nguyễn Hoàng Triều,Leader,"Rà soát 5 nhánh sau deadline, commit SP2-T01 (1b9a1e6) và tổng hợp tiến độ","Gộp đủ 5 nhánh SP2-T01..05 vào nhánh SP2, lập weekly-meeting.md và sprint-report.md cho buổi báo cáo thứ 7","Không hẹn được buổi họp nhóm chung tối thứ 6; chưa kiểm chứng được thành viên có nắm rõ phần việc đã làm hay chưa"
+2026-12-25,Nguyễn Trọng Đăng,Thành viên,"Giữ nguyên bài nộp SP2-T02 (0f81104)","Đã gộp collection vào SP2 (postman/collections/)","Tối thứ 6 chưa họp nhóm chung được; còn thiếu case Pass/Fail, pm.test và body soil=loamy sai validate"
+2026-12-25,Nguyễn Quốc Huy,Thành viên,"Hoàn thành SP2-T03 (24/24 Pass)","Đã merge SP2-T03 vào SP2","Tối thứ 6 chưa họp nhóm chung được"
+2026-12-25,Nguyễn Minh Chung,Thành viên,"Giữ nguyên bài nộp SP2-T04 (9/9 Pass)","Đã merge SP2-T04 vào SP2","Tối thứ 6 chưa họp nhóm chung được; còn thiếu vài case 200/202/lỗi & pm.test"
+2026-12-25,Nguyễn Lê Gia Bảo,Thành viên,"Nộp bù SP2-T05 ngày 2026-12-24 (8866435)","Đã merge SP2-T05 vào SP2","Tối thứ 6 chưa họp nhóm chung được; 8 testcase vẫn Pending chưa chạy thực tế"
