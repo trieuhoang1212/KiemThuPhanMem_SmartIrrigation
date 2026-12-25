@@ -1,0 +1,276 @@
+{
+  "info": {
+    "_postman_id": "c0f56d70-d46d-4c80-a76b-3565a6bf2c05",
+    "name": "SP2-T05 - Push Notifications",
+    "description": "Postman requests and assertions for the four Push Notifications endpoints. Set expoPushToken to a real Expo push token before running registration or send-test requests. The send-test request delivers a real notification.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3001"
+    },
+    {
+      "key": "deviceId",
+      "value": "esp32-garden-01"
+    },
+    {
+      "key": "expoPushToken",
+      "value": "ExponentPushToken[xxxxxxxxxxxxxxxxxxxxxx]"
+    },
+    {
+      "key": "registeredToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "TC-SP2-T05-01 - List push tokens",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/devices/{{deviceId}}/push-tokens",
+        "description": "Expected: 200 with deviceId, numeric count, and a platforms array."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('TC-SP2-T05-01 returns 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Response contains the push-token summary', function () {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.deviceId).to.eql(pm.collectionVariables.get('deviceId'));",
+              "  pm.expect(body.count).to.be.a('number');",
+              "  pm.expect(body.platforms).to.be.an('array');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-SP2-T05-02 - Register a valid Expo token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"token\": \"{{expoPushToken}}\",\n  \"platform\": \"android\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/devices/{{deviceId}}/push-tokens",
+        "description": "Expected: 201. Replace expoPushToken with a real token from the mobile app before sending. The returned token is saved as registeredToken for the DELETE request."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('TC-SP2-T05-02 registers the token with 201', function () {",
+              "  pm.response.to.have.status(201);",
+              "});",
+              "pm.test('Response contains the registered token and platform', function () {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.token).to.eql(pm.collectionVariables.get('expoPushToken'));",
+              "  pm.expect(body.platform).to.eql('android');",
+              "  pm.expect(body.count).to.be.a('number');",
+              "  pm.collectionVariables.set('registeredToken', body.token);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-SP2-T05-02A - Reject an invalid Expo token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"token\": \"not-an-expo-token\",\n  \"platform\": \"android\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/devices/{{deviceId}}/push-tokens",
+        "description": "Expected: 400 with a token validation error."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Invalid Expo token is rejected with 400', function () {",
+              "  pm.response.to.have.status(400);",
+              "  pm.expect(pm.response.json().error).to.include('valid Expo push token');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-SP2-T05-02B - Reject an unsupported platform",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"token\": \"{{expoPushToken}}\",\n  \"platform\": \"web\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/devices/{{deviceId}}/push-tokens",
+        "description": "Expected: 400. Set expoPushToken to a valid token so the platform validation is reached."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Unsupported platform is rejected with 400', function () {",
+              "  pm.response.to.have.status(400);",
+              "  pm.expect(pm.response.json().error).to.eql('platform must be ios or android');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-SP2-T05-03 - Remove a registered token",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/devices/{{deviceId}}/push-tokens?token={{registeredToken}}",
+        "description": "Expected: 200 and removed=true. This deletes the registeredToken from the device. Run only after the registration request if you intend to remove that token."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Token deletion returns 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Response confirms the token was removed', function () {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.deviceId).to.eql(pm.collectionVariables.get('deviceId'));",
+              "  pm.expect(body.removed).to.eql(true);",
+              "  pm.expect(body.count).to.be.a('number');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-SP2-T05-03A - Reject deletion without a token",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/devices/{{deviceId}}/push-tokens",
+        "description": "Expected: 400 with a token-required error."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Missing token is rejected with 400', function () {",
+              "  pm.response.to.have.status(400);",
+              "  pm.expect(pm.response.json().error).to.eql('token is required');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-SP2-T05-04 - Test notification with no registered token",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/devices/{{deviceId}}/notifications/test",
+        "description": "Expected: 409 when the device has no registered push tokens. Use a device with no tokens for this case; the endpoint sends a real notification if tokens are registered."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('No registered tokens returns 409', function () {",
+              "  pm.response.to.have.status(409);",
+              "  pm.expect(pm.response.json().error).to.eql('No push tokens registered');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-SP2-T05-04A - Send a test notification (delivers a real push)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/devices/{{deviceId}}/notifications/test",
+        "description": "Opt-in only: this sends a real test notification to every token registered for deviceId. Expected: 200 when at least one token is registered. Do not run unless you intend to send the notification."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Test notification returns 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Response reports the notification delivery counts', function () {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.deviceId).to.eql(pm.collectionVariables.get('deviceId'));",
+              "  pm.expect(body.targeted).to.be.a('number').and.to.be.above(0);",
+              "  pm.expect(body.sent).to.be.a('number');",
+              "  pm.expect(body.invalid).to.be.an('array');",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
