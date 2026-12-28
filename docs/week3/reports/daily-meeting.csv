@@ -1,0 +1,6 @@
+Ngày,Thành viên,Vai trò,Hôm qua làm gì,Hôm nay làm gì,Vướng mắc (Blocker)
+2026-12-28,Nguyễn Hoàng Triều,Leader,"Tổng kết Sprint 2 trên nhánh SP2","Tạo nhánh SP3, dựng SRS.md, phân công SP3-T01..05, lập hướng dẫn Performance & SRS, bắt đầu SP3-T01",Không
+2026-12-28,Nguyễn Trọng Đăng,Thành viên,"Rà soát phần thiếu SP2-T02","Tạo branch feat/SP3-T02-perf-srs-soil-advice, đối chiếu SRS FR-02, sửa soil tiếng Việt và viết pm.test",
+2026-12-28,Nguyễn Quốc Huy,Thành viên,"Hoàn tất SP2-T03 (24/24 Pass)","Tạo branch feat/SP3-T03-perf-srs-zones, đối chiếu SRS FR-03 và bổ sung case biên nâng cao",
+2026-12-28,Nguyễn Minh Chung,Thành viên,"Rà soát case thiếu SP2-T04","Tạo branch feat/SP3-T04-perf-srs-telemetry-cmd, đối chiếu SRS FR-04, bổ sung case 200/202/lỗi & pm.test",
+2026-12-28,Nguyễn Lê Gia Bảo,Thành viên,"Nộp bù SP2-T05 sau khi nhập viện","Tạo branch feat/SP3-T05-perf-srs-push, đối chiếu SRS FR-05 và chạy thực tế testcase Push",
