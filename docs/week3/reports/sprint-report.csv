@@ -3,4 +3,4 @@ Sprint 3,SP3-T01,Nguyễn Hoàng Triều,To Do,feat/SP3-T01-perf-srs-health-conf
 Sprint 3,SP3-T02,Nguyễn Trọng Đăng,To Do,feat/SP3-T02-perf-srs-soil-advice,TC-SP3-T02-01..10,Pending,Pending,Pending,Tổng hợp sau tối thứ 6 (2027-01-01)
 Sprint 3,SP3-T03,Nguyễn Quốc Huy,To Do,feat/SP3-T03-perf-srs-zones,TC-SP3-T03-01..24+,Pending,Pending,Pending,Tổng hợp sau tối thứ 6 (2027-01-01)
 Sprint 3,SP3-T04,Nguyễn Minh Chung,To Do,feat/SP3-T04-perf-srs-telemetry-cmd,TC-SP3-T04-01..12,Pending,Pending,Pending,Tổng hợp sau tối thứ 6 (2027-01-01)
-Sprint 3,SP3-T05,Nguyễn Lê Gia Bảo,To Do,feat/SP3-T05-perf-srs-push,TC-SP3-T05-01..09,Pending,Pending,Pending,Tổng hợp sau tối thứ 6 (2027-01-01)
+Sprint 3,SP3-T05,Nguyễn Lê Gia Bảo,Done,feat/SP3-T05-perf-srs-push,TC-SP3-T05-01..09,Pass,"2540 req, 41.73 req/s, Avg 71.09ms, P95 259.43ms, Error 0.00%"

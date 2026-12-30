@@ -28,3 +28,8 @@ Mỗi thành viên cập nhật ngắn gọn 3 ý hằng ngày:
   - Hôm qua: Đã nộp bù collection `SP2-T05` sau khi nhập viện.
   - Hôm nay: Tách branch `feat/SP3-T05-perf-srs-push`, đối chiếu `SRS FR-05` với `push.ts`/`alerts.ts` và chạy thực tế toàn bộ testcase Push Notifications.
   - Vướng mắc: *(cập nhật nếu có)*
+-## Ngày 2026-12-30
+- **Nguyễn Lê Gia Bảo (`SP3-T05`):**
+  - Hôm qua: Rà soát xong mục `FR-05` trong `SRS.md` so với `src/http/routes/push.ts` & `src/alerts.ts`, cập nhật `docs/week3/tasks/srs-review-checklist.md`.
+  - Hôm nay: Cấu hình kết nối Neon DB (SSL), chạy hoàn tất Postman Performance Test (`5 VUs`, `1 min`, 4 request an toàn `01`, `02A`, `02B`, `03A`) đạt `2,540` requests, `41.73 req/s`, Avg `71.09 ms`, P95 `259.43 ms`, Error `0.00%`; lưu bằng chứng và cập nhật báo cáo Tuần 3.
+  - Vướng mắc: Docker Desktop bị treo nên chuyển sang dùng Neon DB cloud (đã xử lý xong); không có blocker.

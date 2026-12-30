@@ -4,3 +4,4 @@ Ngày,Thành viên,Vai trò,Hôm qua làm gì,Hôm nay làm gì,Vướng mắc (
 2026-12-28,Nguyễn Quốc Huy,Thành viên,"Hoàn tất SP2-T03 (24/24 Pass)","Tạo branch feat/SP3-T03-perf-srs-zones, đối chiếu SRS FR-03 và bổ sung case biên nâng cao",
 2026-12-28,Nguyễn Minh Chung,Thành viên,"Rà soát case thiếu SP2-T04","Tạo branch feat/SP3-T04-perf-srs-telemetry-cmd, đối chiếu SRS FR-04, bổ sung case 200/202/lỗi & pm.test",
 2026-12-28,Nguyễn Lê Gia Bảo,Thành viên,"Nộp bù SP2-T05 sau khi nhập viện","Tạo branch feat/SP3-T05-perf-srs-push, đối chiếu SRS FR-05 và chạy thực tế testcase Push",
+2026-12-30,Nguyễn Lê Gia Bảo,Thành viên,"Rà soát SRS FR-05 cho Push Notifications và cập nhật srs-review-checklist.md","Chạy Postman Performance (5 VUs, 1 min, 4 request an toàn 01/02A/02B/03A) đạt 2540 req, 41.73 req/s, Avg 71.09ms, P95 259.43ms, Error 0.00%","Không (đã chuyển sang Neon DB do Docker treo)"
