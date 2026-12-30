@@ -28,3 +28,11 @@ Mỗi thành viên cập nhật ngắn gọn 3 ý hằng ngày:
   - Hôm qua: Đã nộp bù collection `SP2-T05` sau khi nhập viện.
   - Hôm nay: Tách branch `feat/SP3-T05-perf-srs-push`, đối chiếu `SRS FR-05` với `push.ts`/`alerts.ts` và chạy thực tế toàn bộ testcase Push Notifications.
   - Vướng mắc: *(cập nhật nếu có)*
+
+---
+
+## Ngày 2026-12-30
+- **Nguyễn Quốc Huy (`SP3-T03`):**
+  - Hôm qua: Tách branch `feat/SP3-T03-perf-srs-zones` từ `SP3` và rà soát đối chiếu `SRS FR-03` với `zones.ts`, `uploads.ts`, `domain.ts`, Web `garden-api.ts` & `image.ts`.
+  - Hôm nay: Nâng cấp & chạy Postman Functional đạt **49/49 requests, 99/99 assertions Pass** (`11.4 s`, gồm case biên `10s`/`600s`, ảnh sát/vượt `4MB`, boundary `name`/`crop`/`notes`/`harvestDays`); chạy **Postman Performance** (`5 VUs`, `1 min`, `Fixed`, local runner) đạt `413` requests, `6.07 req/s`, Avg `675.56 ms`, P90 `1936.18 ms`, P95 `2010.28 ms`, Error `0.00%`; xuất biểu đồ [SP3-T03-perf.png](./evidence/SP3-T03-perf.png), hoàn tất [SP3-T03-report.md](../tasks/SP3-T03-report.md), khôi phục nguyên trạng `T001` và dọn sạch 40 file ảnh mồ côi.
+  - Vướng mắc: Không.

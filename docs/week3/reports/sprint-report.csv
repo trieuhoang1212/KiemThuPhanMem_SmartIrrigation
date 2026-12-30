@@ -1,6 +1,6 @@
 Sprint,Task ID,Assignee,Status,Commit GitHub,Testcase Key,Kết quả Functional,Kết quả Performance,Rà soát SRS,Ghi chú báo cáo thứ 7
 Sprint 3,SP3-T01,Nguyễn Hoàng Triều,To Do,feat/SP3-T01-perf-srs-health-config,TC-SP3-T01-01..08,Pending,Pending,Pending,Tổng hợp sau tối thứ 6 (2027-01-01)
 Sprint 3,SP3-T02,Nguyễn Trọng Đăng,To Do,feat/SP3-T02-perf-srs-soil-advice,TC-SP3-T02-01..10,Pending,Pending,Pending,Tổng hợp sau tối thứ 6 (2027-01-01)
-Sprint 3,SP3-T03,Nguyễn Quốc Huy,To Do,feat/SP3-T03-perf-srs-zones,TC-SP3-T03-01..24+,Pending,Pending,Pending,Tổng hợp sau tối thứ 6 (2027-01-01)
+Sprint 3,SP3-T03,Nguyễn Quốc Huy,Done,feat/SP3-T03-perf-srs-zones,TC-SP3-T03-01..05 (49 req),Pass (49/49 req; 99/99 assert),"413 req, 6.07 req/s, Avg 675.56ms, P90 1936.18ms, P95 2010.28ms, Error 0.00%",Khớp (1 lệch thứ tự ghi DB + 4 bổ sung SRS),Chi tiết SP3-T03-report.md & evidence/SP3-T03-perf.png; đã khôi phục T001
 Sprint 3,SP3-T04,Nguyễn Minh Chung,To Do,feat/SP3-T04-perf-srs-telemetry-cmd,TC-SP3-T04-01..12,Pending,Pending,Pending,Tổng hợp sau tối thứ 6 (2027-01-01)
 Sprint 3,SP3-T05,Nguyễn Lê Gia Bảo,To Do,feat/SP3-T05-perf-srs-push,TC-SP3-T05-01..09,Pending,Pending,Pending,Tổng hợp sau tối thứ 6 (2027-01-01)
