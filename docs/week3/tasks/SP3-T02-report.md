@@ -69,20 +69,14 @@ Khi tăng từ 5 lên 10 VUs, thông lượng tăng 103,07% và thời gian ph�
 | 10 | 05A | 170 | 2.80 | 9.34 | 1.87 | 34.25 | 0.00 |
 | 10 | 05B | 170 | 2.80 | 3.79 | 0.84 | 13.39 | 0.00 |
 
-## Rà soát FR-02 và NFR
+## Rà soát FR-02
 
-- **Loại đất.** `garden-settings-repository.ts` định nghĩa `SOIL_TYPES` gồm Đất phù sa, Đất đỏ bazan và Đất cát. Loại đất mặc định là Đất phù sa. `http/routes/config.ts` kiểm tra kiểu dữ liệu và danh sách loại đất được hỗ trợ, trả 400 nếu dữ liệu không hợp lệ.
+-- **R-02.1 – Cấu hình đất.** `garden-settings-repository.ts` định nghĩa `SOIL_TYPES` gồm Đất phù sa, Đất đỏ bazan và Đất cát, thống nhất với SRS. Dữ liệu không thuộc danh sách trả HTTP 400 với thông báo `soil is not supported`. Case 01A và 01B trả đúng mã HTTP mong đợi.
 
-- **Ngưỡng mưa.** `garden-settings-repository.ts` quy định ngưỡng mưa mặc định là 100, giới hạn từ 40 đến 100. Hàm `clampRainThreshold()` làm tròn và tự giới hạn giá trị trong khoảng 40..100. Nên ghi rõ trong SRS rằng giá trị số ngoài phạm vi được điều chỉnh về giới hạn thay vì bị từ chối.
+- **R-02.2 – Ngưỡng mưa.** `http/routes/config.ts` kiểm tra kiểu Number và `Number.isFinite()`. Hàm `clampRainThreshold()` trong `garden-settings-repository.ts` làm tròn và giới hạn giá trị trong khoảng 40..100 trước khi lưu DB. Backend gửi lệnh MQTT `SET_RAIN_THRESHOLD_<value>`. Case 02A và 02B trả đúng HTTP 200 và 400.
 
-- **Telemetry.** `http/config-view.ts` định nghĩa `ADVICE_TELEMETRY_MAX_AGE_MS = 30 * 60_000`. Telemetry có tuổi không quá 30 phút được sử dụng để tính gợi ý tưới. Dữ liệu quá hạn hoặc không tồn tại sẽ bị bỏ qua khi tính gợi ý thời tiết.
+- **R-02.3 – Gợi ý tưới toàn vườn.** `zone-advice.ts` tính ngưỡng tưới đề xuất dựa trên nhóm cây, loại đất, giai đoạn sinh trưởng và thời tiết. Quy tắc tuổi telemetry tối đa 30 phút được định nghĩa trong `http/config-view.ts`, không phải trực tiếp trong `zone-advice.ts`. Case 03A xác nhận trả đủ 6 khu vực.
 
-- **Gợi ý tưới.** `zone-advice.ts` tính ngưỡng tưới dựa trên loại đất, nhóm cây trồng, giai đoạn sinh trưởng, nhiệt độ, độ ẩm không khí, lượng mưa và mùa. Ngưỡng độ ẩm đề xuất nằm trong khoảng 10–90%. Hệ thống hỗ trợ gợi ý toàn vườn và từng khu vực.
+- **R-02.4 – Áp dụng gợi ý tưới.** `http/routes/config.ts` gọi `saveZoneSetting()` để lưu ngưỡng đề xuất và sử dụng `deriveStopThreshold()` để tính ngưỡng dừng theo công thức `min(100, threshold + 20)`. Sau đó gửi MQTT `SET_THRESHOLD_<zoneId>_<value>`. Case 04A đạt 3/3 assertion.
 
-- **Áp dụng gợi ý.** `http/routes/config.ts` lưu ngưỡng tưới đề xuất vào PostgreSQL và đồng bộ cấu hình qua MQTT. Khi MQTT mất kết nối, cấu hình vẫn được lưu và API trả HTTP 200 với `appliedRemotely=false`.
-
-- **Lỗi thiết bị và khu vực.** `http/router.ts` trả 404 Device not found khi deviceId không hợp lệ. `http/routes/config.ts` trả 404 Zone not found khi zoneId không hợp lệ. Các case 03B, 04B và 05B đều đạt kết quả mong đợi.
-
-- **Web UI.** `garden-data.ts` sử dụng danh sách loại đất tiếng Việt thống nhất với Backend. `WeatherCard.tsx` và `useMqtt.ts` giới hạn ngưỡng mưa từ 40–100. `GardenSoilPlan.tsx` hỗ trợ thay đổi loại đất, xem và áp dụng gợi ý tưới.
-
-- **Mobile UI.** Phiên bản mã nguồn đã rà soát hỗ trợ chức năng chặn tưới khi mưa và phân tích độ ẩm. Cần xác minh đầy đủ chức năng cấu hình loại đất, ngưỡng mưa và Advice trên nhánh SP3.
+- **R-02.5 – Gợi ý tưới từng khu vực.** `http/routes/config.ts` sử dụng `isZoneId()` để kiểm tra khu vực thuộc T001–T006. Zone không hợp lệ trả HTTP 404 với thông báo `Zone not found`. Case 05A và 05B đều đạt các assertion mong đợi.
