@@ -1,0 +1,162 @@
+{
+  "info": {
+    "_postman_id": "e8f20110-2200-4a91-9e12-400000000001",
+    "name": "Smart Irrigation IoT - All 22 Endpoints (Master Collection)",
+    "description": "Bo Postman tong hop du 22/22 REST API Backend cua he thong Smart Irrigation IoT (5 cum SP3-T01 -> SP3-T05) do Leader gop de chay va doi chieu SRS.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3001", "type": "string" },
+    { "key": "deviceId", "value": "esp32-garden-01", "type": "string" },
+    { "key": "zoneId", "value": "T001", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "01. SP3-T01 - Health & Garden Config (4 API)",
+      "item": [
+        {
+          "name": "01. GET /api/health",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/health" }
+        },
+        {
+          "name": "02. GET /api/config",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/config" }
+        },
+        {
+          "name": "03. GET /api/devices/:deviceId/config",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/devices/{{deviceId}}/config" }
+        },
+        {
+          "name": "04. GET /api/devices/:deviceId/config/changes?limit=20",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/devices/{{deviceId}}/config/changes?limit=20" }
+        }
+      ]
+    },
+    {
+      "name": "02. SP3-T02 - Soil, Rain & Advice (5 API)",
+      "item": [
+        {
+          "name": "05. PUT /api/devices/:deviceId/config/soil",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"soil\": \"Đất phù sa\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/devices/{{deviceId}}/config/soil"
+          }
+        },
+        {
+          "name": "06. PUT /api/devices/:deviceId/config/rain",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"threshold\": 80\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/devices/{{deviceId}}/config/rain"
+          }
+        },
+        {
+          "name": "07. GET /api/devices/:deviceId/config/advice",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/devices/{{deviceId}}/config/advice" }
+        },
+        {
+          "name": "08. POST /api/devices/:deviceId/config/advice/apply",
+          "request": { "method": "POST", "header": [], "url": "{{baseUrl}}/api/devices/{{deviceId}}/config/advice/apply" }
+        },
+        {
+          "name": "09. GET /api/devices/:deviceId/config/zones/:zoneId/advice",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/{{zoneId}}/advice" }
+        }
+      ]
+    },
+    {
+      "name": "03. SP3-T03 - Zones & Photos (3 API)",
+      "item": [
+        {
+          "name": "10. PUT /api/devices/:deviceId/config/zones/:zoneId",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"threshold\": 60,\n  \"stopThreshold\": 80,\n  \"flowLitersPerHour\": 48,\n  \"targetLiters\": 0.8\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/{{zoneId}}"
+          }
+        },
+        {
+          "name": "11. POST /api/devices/:deviceId/config/zones/:zoneId/photo",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "image/png" }],
+            "body": { "mode": "file", "file": { "src": "postman/fixtures/sample-zone.png" } },
+            "url": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/{{zoneId}}/photo"
+          }
+        },
+        {
+          "name": "12. DELETE /api/devices/:deviceId/config/zones/:zoneId/photo",
+          "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/{{zoneId}}/photo" }
+        }
+      ]
+    },
+    {
+      "name": "04. SP3-T04 - Telemetry, Watering & Commands (6 API)",
+      "item": [
+        {
+          "name": "13. GET /api/devices/:deviceId/telemetry/latest",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/devices/{{deviceId}}/telemetry/latest" }
+        },
+        {
+          "name": "14. GET /api/devices/:deviceId/telemetry/history",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/devices/{{deviceId}}/telemetry/history" }
+        },
+        {
+          "name": "15. GET /api/devices/:deviceId/watering",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/devices/{{deviceId}}/watering" }
+        },
+        {
+          "name": "16. DELETE /api/devices/:deviceId/history?days=30",
+          "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/devices/{{deviceId}}/history?days=30" }
+        },
+        {
+          "name": "17. GET /api/devices/:deviceId/commands?limit=50",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/devices/{{deviceId}}/commands?limit=50" }
+        },
+        {
+          "name": "18. POST /api/devices/:deviceId/commands",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"action\": \"MODE_AUTO\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/devices/{{deviceId}}/commands"
+          }
+        }
+      ]
+    },
+    {
+      "name": "05. SP3-T05 - Push Notifications (4 API)",
+      "item": [
+        {
+          "name": "19. GET /api/devices/:deviceId/push-tokens",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/devices/{{deviceId}}/push-tokens" }
+        },
+        {
+          "name": "20. POST /api/devices/:deviceId/push-tokens",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"token\": \"ExponentPushToken[xxxxxxxxxxxxxxxxxxxxxx]\",\n  \"platform\": \"android\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/devices/{{deviceId}}/push-tokens"
+          }
+        },
+        {
+          "name": "21. DELETE /api/devices/:deviceId/push-tokens",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/devices/{{deviceId}}/push-tokens?token=ExponentPushToken[xxxxxxxxxxxxxxxxxxxxxx]"
+          }
+        },
+        {
+          "name": "22. POST /api/devices/:deviceId/notifications/test",
+          "request": { "method": "POST", "header": [], "url": "{{baseUrl}}/api/devices/{{deviceId}}/notifications/test" }
+        }
+      ]
+    }
+  ]
+}
