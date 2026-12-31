@@ -26,8 +26,16 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/soil",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "devices", "{{deviceId}}", "config", "soil"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "{{deviceId}}",
+                "config",
+                "soil"
+              ]
             }
           },
           "response": []
@@ -48,8 +56,16 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/soil",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "devices", "{{deviceId}}", "config", "soil"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "{{deviceId}}",
+                "config",
+                "soil"
+              ]
             }
           },
           "response": []
@@ -61,13 +77,49 @@
       "item": [
         {
           "name": "Trường hợp hợp lệ",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Kiểm tra HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Kiểm tra ngưỡng mưa được cập nhật\", function () {",
+                  "    pm.expect(pm.response.json().rainThreshold).to.eql(80);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
           "request": {
             "method": "PUT",
             "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"threshold\": 80\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/rain",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "devices", "{{deviceId}}", "config", "rain"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "{{deviceId}}",
+                "config",
+                "rain"
+              ]
             }
           },
           "response": []
@@ -77,10 +129,27 @@
           "request": {
             "method": "PUT",
             "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"threshold\": \"80\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/rain",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "devices", "{{deviceId}}", "config", "rain"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "{{deviceId}}",
+                "config",
+                "rain"
+              ]
             }
           },
           "response": []
@@ -114,8 +183,16 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/advice",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "devices", "{{deviceId}}", "config", "advice"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "{{deviceId}}",
+                "config",
+                "advice"
+              ]
             }
           },
           "response": []
@@ -145,8 +222,16 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/devices/001/config/advice",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "devices", "001", "config", "advice"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "001",
+                "config",
+                "advice"
+              ]
             }
           },
           "response": []
@@ -186,7 +271,9 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/advice/apply",
-              "host": ["{{baseUrl}}"],
+              "host": [
+                "{{baseUrl}}"
+              ],
               "path": [
                 "api",
                 "devices",
@@ -224,8 +311,17 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/devices/id/config/advice/apply",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "devices", "id", "config", "advice", "apply"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices",
+                "id",
+                "config",
+                "advice",
+                "apply"
+              ]
             }
           },
           "response": []
@@ -267,7 +363,9 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/{{zoneId}}/advice",
-              "host": ["{{baseUrl}}"],
+              "host": [
+                "{{baseUrl}}"
+              ],
               "path": [
                 "api",
                 "devices",
@@ -306,7 +404,9 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/T55/advice",
-              "host": ["{{baseUrl}}"],
+              "host": [
+                "{{baseUrl}}"
+              ],
               "path": [
                 "api",
                 "devices",
