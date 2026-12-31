@@ -71,7 +71,7 @@ Khi tăng từ 5 lên 10 VUs, thông lượng tăng 103,07% và thời gian ph�
 
 ## Rà soát FR-02
 
--- **R-02.1 – Cấu hình đất.** `garden-settings-repository.ts` định nghĩa `SOIL_TYPES` gồm Đất phù sa, Đất đỏ bazan và Đất cát, thống nhất với SRS. Dữ liệu không thuộc danh sách trả HTTP 400 với thông báo `soil is not supported`. Case 01A và 01B trả đúng mã HTTP mong đợi.
+- **R-02.1 – Cấu hình đất.** `garden-settings-repository.ts` định nghĩa `SOIL_TYPES` gồm Đất phù sa, Đất đỏ bazan và Đất cát, thống nhất với SRS. Dữ liệu không thuộc danh sách trả HTTP 400 với thông báo `soil is not supported`. Case 01A và 01B trả đúng mã HTTP mong đợi.
 
 - **R-02.2 – Ngưỡng mưa.** `http/routes/config.ts` kiểm tra kiểu Number và `Number.isFinite()`. Hàm `clampRainThreshold()` trong `garden-settings-repository.ts` làm tròn và giới hạn giá trị trong khoảng 40..100 trước khi lưu DB. Backend gửi lệnh MQTT `SET_RAIN_THRESHOLD_<value>`. Case 02A và 02B trả đúng HTTP 200 và 400.
 
