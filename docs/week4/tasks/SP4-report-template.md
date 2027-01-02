@@ -1,7 +1,7 @@
 # [TEMPLATE CHUẨN] Báo Cáo Thực Thi `SP4-T0x` — SonarQube & Quality Gate
 
 > **Quy định thống nhất toàn nhóm (BẮT BUỘC GIỮ NGUYÊN CẤU TRÚC MỤC 1 → MỤC 6):**
-> Không tự đổi format hoặc thêm/bớt tiêu đề mục để Leader tổng hợp đồng bộ cho cả 5 thành viên. Mỗi người mở sẵn file `SP4-T0x-report.md` của mình và điền trực tiếp vào các chỗ `Pending` / `*(điền...)*`.
+> Không tự đổi format hoặc thêm/bớt tiêu đề mục để Leader tổng hợp đồng bộ cho cả 5 thành viên. Mọi thành viên phải tuân thủ nguyên tắc **Test → Tự Fix Bug → Re-test chứng minh giảm lỗi (`After < Before`)** tại [QA_BUG_FIX_RULE.md](../../common/QA_BUG_FIX_RULE.md).
 
 - **Task ID:** `SP4-T0x`
 - **Thành viên:** `Họ và tên`

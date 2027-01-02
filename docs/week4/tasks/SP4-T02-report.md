@@ -45,11 +45,12 @@
 
 ---
 
-## 4. Xử lý lỗi tồn đọng từ Sprint 3
+## 4. Xử lý lỗi tồn đọng từ Sprint 3 & Fix bug phát hiện khi test
 
-| Hạng mục tồn đọng | Tình trạng (`Fixed` / `N/A`) | Mô tả cách sửa & Commit |
+| Hạng mục tồn đọng / Bug tìm thấy | Tình trạng (`Fixed` / `Pending`) | Mô tả cách sửa & Commit |
 | :--- | :---: | :--- |
-| Rà soát bổ sung các nhánh điều kiện phức tạp trong `zone-advice.ts` & `http/config-view.ts` | `Pending` | *(điền sau khi refactor)* |
+| 1) `POST /advice/apply` publish MQTT tuần tự gây trễ `~2.38s` & timeout nhẹ (`0.43%`) khi tải `5 VUs` | `Pending` | *(Tối ưu publish MQTT song song bằng `Promise.allSettled` & chạy lại đo hiệu năng)* |
+| 2) Các nhánh điều kiện phức tạp trong `zone-advice.ts` & `http/config-view.ts` | `Pending` | *(điền sau khi refactor)* |
 
 ---
 

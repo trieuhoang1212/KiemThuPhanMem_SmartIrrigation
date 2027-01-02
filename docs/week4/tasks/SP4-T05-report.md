@@ -45,11 +45,12 @@
 
 ---
 
-## 4. Xử lý lỗi tồn đọng từ Sprint 3
+## 4. Xử lý lỗi tồn đọng từ Sprint 3 & Fix bug phát hiện khi test
 
-| Hạng mục tồn đọng | Tình trạng (`Fixed` / `N/A`) | Mô tả cách sửa & Commit |
+| Hạng mục tồn đọng / Bug tìm thấy | Tình trạng (`Fixed` / `Pending`) | Mô tả cách sửa & Commit |
 | :--- | :---: | :--- |
-| Bổ sung log kiểm thử chi tiết từng case Functional Postman Push *(Sprint 3 chưa có file report riêng)* | `Pending` | *(Ghi rõ kết quả Pass/Fail từng request `01`, `02`, `02A`, `02B`, `03`, `03A`, `04`, `04A` + `404`)* |
+| 1) Bổ sung log kiểm thử chi tiết từng case Functional Postman Push *(Sprint 3 chưa có file report riêng)* | `Pending` | *(Ghi rõ kết quả Pass/Fail từng request `01`, `02`, `02A`, `02B`, `03`, `03A`, `04`, `04A` + `404`)* |
+| 2) `POST /notifications/test` đang hardcode `Greenflow`, chưa đọc `title`/`body` từ request + giảm lặp ở `alerts.ts` | `Pending` | *(Hỗ trợ optional `title`/`body` fallback mặc định `Greenflow` nếu giữ tương thích, đồng thời giảm lặp `alerts.ts`)* |
 
 ---
 
