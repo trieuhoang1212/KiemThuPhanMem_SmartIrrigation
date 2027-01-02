@@ -27,8 +27,8 @@ Tài liệu này giúp **cả 5 thành viên** đều tự chạy được Sonar
    - Tạo nhánh `feat/SP4-T0x-...` từ `SP4`, sửa code xong thì push lên và mở **Pull Request vào `SP4`**.
    - Vào tab **Actions** hoặc khung check dưới Pull Request → bấm vào link **SonarCloud Code Analysis** để xem các issue trong phần **New Code** và toàn dự án.
 
-### Cách 2 — Tự chạy SonarQube Server ngay trên máy cá nhân bằng Docker *(Ai cũng làm thử được)*
-*(Dựa trên repo chính thức `https://github.com/SonarSource/sonarqube`)*:
+### Cách 2 — Tự chạy SonarQube Server ngay trên máy cá nhân bằng Docker *(Khuyên dùng cho máy RAM >= 16GB)*
+*(Dựa trên repo chính thức `https://github.com/SonarSource/sonarqube`. Lưu ý: Nếu máy yếu RAM hoặc Docker Desktop bị treo, dùng **Cách 1 — GitHub Actions + SonarCloud** để chạy trực tiếp trên cloud miễn phí, không cần bật Docker.)*:
 1. Mở Docker Desktop, chạy SonarQube Community:
    ```bash
    docker run -d --name sonarqube-sp4 -p 9000:9000 sonarqube:lts-community
@@ -39,6 +39,9 @@ Tài liệu này giúp **cả 5 thành viên** đều tự chạy được Sonar
    npx @sonar/scan -Dsonar.host.url=http://localhost:9000 -Dsonar.token=<TOKEN_CUA_BAN>
    ```
 4. Xem danh sách issue tại mục **Issues** và **Security Hotspots** trên `localhost:9000`, sửa code trong module của mình rồi chạy lại lệnh scan để thấy số issue giảm!
+
+> **Mẹo cho `SP4-T05` (Unit Test & Coverage không cần cài Jest):** Backend đang dùng Node.js 22 nên có thể chạy unit test tích hợp sẵn bằng lệnh:
+> `node --experimental-strip-types --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=lcov.info <file.test.ts>`
 
 ---
 
@@ -52,17 +55,9 @@ Tài liệu này giúp **cả 5 thành viên** đều tự chạy được Sonar
    - Backend: `cd Smart-Irrigation-System-IoT/Code/Backend && npx tsc --noEmit`
    - Web/Mobile *(nếu có sửa UI)*: `npm run lint`
    - Chạy lại bộ **Postman (`SP3`)** của cụm mình và chụp kết quả Pass.
-5. **Viết báo cáo `docs/week4/tasks/SP4-T0x-report.md` (theo mẫu mục 4) & mở PR vào `SP4`.**
+5. **Điền vào file báo cáo đã tạo sẵn `docs/week4/tasks/SP4-T0x-report.md` & mở PR vào `SP4`.**
 
 ---
 
-## 4. Mẫu bắt buộc cho file `docs/week4/tasks/SP4-T0x-report.md`
-Mỗi thành viên phải tự điền đủ 4 phần dưới đây để chứng minh mình hiểu bản chất vấn đề:
-1. **Số liệu Before vs After của module** *(ảnh chụp màn hình hoặc bảng thống kê)*.
-2. **Phân tích tối thiểu 2–3 Rule ID đã gặp:**
-   - **Rule ID & Tên rule:** *(ví dụ `typescript:S3776` — Cognitive Complexity)*
-   - **Vị trí file & dòng:** *(ví dụ `zone-advice.ts:45`)*
-   - **Giải thích bằng lời mình:** *Vì sao SonarQube báo lỗi này? Nếu để nguyên thì khó hiểu/rủi ro gì?*
-   - **Cách đã sửa / giải trình:** *(kèm hash commit)*
-3. **Kết quả Regression Test:** `tsc --noEmit` / `lint` + chạy lại Postman Pass.
-4. **Tóm tắt 3 ý sẽ trình bày 5 phút trong buổi họp tối Thứ 6 (`2027-01-08`).**
+## 4. Template thống nhất cho báo cáo từng thành viên (`SP4-report-template.md`)
+Leader đã tạo sẵn [SP4-report-template.md](../tasks/SP4-report-template.md) và 5 file `SP4-T01-report.md` → `SP4-T05-report.md` theo đúng 1 mẫu chung gồm 6 mục (tiến độ B1–B5, bảng Before vs After, Rule ID + tự giải thích, sửa lỗi SP3, Regression Test và 3 ý thuyết minh T6). **Mỗi thành viên chỉ cần điền trực tiếp vào file được cấp sẵn, không tự tạo format riêng.**

@@ -2,6 +2,7 @@
 
 - **Kế hoạch tuần:** [week4-plan.md](../plans/week4-plan.md)
 - **Hướng dẫn thực hành cho cả 5 bạn:** [huong-dan-sonarqube-tuan4.md](../plans/huong-dan-sonarqube-tuan4.md)
+- **Template báo cáo chuẩn:** [SP4-report-template.md](./SP4-report-template.md) · **File điền tiến độ từng người:** [T01](./SP4-T01-report.md) · [T02](./SP4-T02-report.md) · [T03](./SP4-T03-report.md) · [T04](./SP4-T04-report.md) · [T05](./SP4-T05-report.md)
 - **Bảng chốt Before/After:** [sonarqube-audit-checklist.md](../reports/sonarqube-audit-checklist.md)
 
 ---
