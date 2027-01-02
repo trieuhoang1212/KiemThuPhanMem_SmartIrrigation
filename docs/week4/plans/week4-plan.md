@@ -14,7 +14,7 @@
 ---
 
 ## 1. Mục tiêu Sprint 4 (Kiểm thử đi đôi với Fix Bug — Giảm lỗi thực tế)
-- **Nguyên tắc chung dài hạn ([QA_BUG_FIX_RULE.md](../../common/QA_BUG_FIX_RULE.md)):** Mọi hoạt động kiểm thử từ Tuần 4 trở đi phải thực hiện khép kín **`Test → Phát hiện lỗi → Thành viên tự Fix Bug trong code → Re-test chứng minh số lượng bug giảm (After < Before)`**.
+- **Nguyên tắc chung dài hạn ([TESTING_CHARTER_RULES.md](../../common/TESTING_CHARTER_RULES.md) & [QA_BUG_FIX_RULE.md](../../common/QA_BUG_FIX_RULE.md)):** Mọi hoạt động kiểm thử từ Tuần 4 trở đi phải thực hiện khép kín **`Test → Phát hiện lỗi → Thành viên tự Fix Bug trong code → Re-test & Regression chứng minh số lượng bug giảm (After < Before)`**.
 
 1. **100% thành viên tự tay vận hành & hiểu SonarQube:** Không dồn việc cài/xem cho Leader. Mỗi bạn đều tự chạy phân tích *(SonarQube Docker local `localhost:9000` hoặc PR Check trên SonarCloud/GitHub Actions)*, tự đọc Rule ID trên module mình và giải thích được lý do cảnh báo.
 2. **Chia 5 trụ cột SonarQube thành 5 mảnh ghép:**

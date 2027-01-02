@@ -1,6 +1,7 @@
 # Quy Chuẩn Kiểm Thử & Sửa Lỗi Chung Của Nhóm (`Test → Fix → Verify`)
 
 - **Phạm vi áp dụng:** Bắt buộc từ **Sprint 4 (`SP4`)** trở đi cho toàn bộ 5 thành viên trong nhóm.
+- **Bộ luật đầy đủ (chuẩn Chương II & III):** Xem chi tiết 7 điều luật tại [TESTING_CHARTER_RULES.md](./TESTING_CHARTER_RULES.md).
 - **Mục tiêu cốt lõi:** Kiểm thử không chỉ dừng ở việc *tìm ra lỗi và ghi báo cáo*, mà nhằm **làm giảm thực chất số lượng Bug, lỗ hổng và lỗi nghiệp vụ trong mã nguồn sản phẩm**.
 
 ---
