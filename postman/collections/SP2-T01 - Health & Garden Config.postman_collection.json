@@ -1,21 +1,49 @@
 {
   "info": {
     "_postman_id": "c48dbf2b-abac-4fcf-a31f-14d0f62406f7",
-    "name": "SP2-T01 - Health & Garden Config",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "43783243"
+    "name": "SP3-T01 - Health & Garden Config (Functional)",
+    "description": "Bộ kiểm thử chức năng đầy đủ (14 cases) cho cụm Health & Garden Config (4 endpoints) + fallback 404 route không tồn tại:\n1. GET /api/health (200 & 503)\n2. GET /api/config (200)\n3. GET /api/devices/:deviceId/config (200 & 404)\n4. GET /api/devices/:deviceId/config/changes?limit= (200 mặc định/biên 0/-5/9999/abc/rỗng & 404)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3001",
+      "type": "string"
+    },
+    {
+      "key": "deviceId",
+      "value": "esp32-garden-01",
+      "type": "string"
+    },
+    {
+      "key": "invalidDeviceId",
+      "value": "esp32-not-found",
+      "type": "string"
+    }
+  ],
   "item": [
     {
-      "name": "[TC-SP2-T01-01] Health OK",
+      "name": "[TC-SP3-T01-01] GET /api/health - Healthy (200 OK)",
       "event": [
         {
           "listen": "test",
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
-              "pm.test(\"OK = true\", () => pm.expect(pm.response.json().ok).to.eql(true));"
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Health payload confirms DB and MQTT are connected', () => {",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.ok).to.eql(true);",
+              "  pm.expect(json.mqtt).to.eql(true);",
+              "  pm.expect(json.database).to.be.an('object');",
+              "  pm.expect(json.database.ok).to.eql(true);",
+              "  pm.expect(json.database.driver).to.eql('postgres');",
+              "  pm.expect(json.database.url).to.be.a('string').and.not.include('npg_');",
+              "  pm.expect(json.devices).to.be.a('number');",
+              "  pm.expect(json.onlineDevices).to.be.a('number');",
+              "  pm.expect(json.realtimeClients).to.be.a('number');",
+              "});"
             ]
           }
         }
@@ -25,28 +53,39 @@
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/api/health",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "api",
-            "health"
-          ]
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "health"]
         }
       },
       "response": []
     },
     {
-      "name": "[TC-SP2-T01-02] Default Config",
+      "name": "[TC-SP3-T01-02] GET /api/config - Default Config Schema & Limits (200 OK)",
       "event": [
         {
           "listen": "test",
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
-              "pm.test(\"Has 6 zones\", () => pm.expect(pm.response.json().zones).to.have.lengthOf(6));",
-              ""
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Config schema, limits and 6 zones match SRS FR-01', () => {",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.deviceId).to.eql(pm.variables.get('deviceId') || 'esp32-garden-01');",
+              "  pm.expect(['Đất phù sa', 'Đất đỏ bazan', 'Đất cát']).to.include(json.soil);",
+              "  pm.expect(json.rainThreshold).to.be.a('number').within(40, 100);",
+              "  pm.expect(json.limits).to.eql({",
+              "    thresholdMin: 10, thresholdMax: 90, stopOffset: 20,",
+              "    minRunSeconds: 10, maxRunSeconds: 600,",
+              "    flowMin: 1, flowMax: 200,",
+              "    targetMin: 0.1, targetMax: 20,",
+              "    rainMin: 40, rainMax: 100, rainWarnOffset: 20",
+              "  });",
+              "  pm.expect(json.zones).to.be.an('array').with.lengthOf(6);",
+              "  pm.expect(json.zones.map(z => z.id)).to.eql(['T001','T002','T003','T004','T005','T006']);",
+              "  json.zones.forEach(z => {",
+              "    pm.expect(z).to.include.keys('id','name','crop','group','threshold','stopThreshold','method','flowLitersPerHour','targetLiters','color','photoUrl','growth');",
+              "  });",
+              "});"
             ]
           }
         }
@@ -56,28 +95,27 @@
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/api/config",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "api",
-            "config"
-          ]
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "config"]
         }
       },
       "response": []
     },
     {
-      "name": "[TC-SP2-T01-03] Device Config - Valid",
+      "name": "[TC-SP3-T01-03] GET /api/devices/:deviceId/config - Valid Device (200 OK)",
       "event": [
         {
           "listen": "test",
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
-              "pm.test(\"Correct deviceId\", () => pm.expect(pm.response.json().deviceId).to.eql(\"esp32-garden-01\"));",
-              ""
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Returns config for requested deviceId', () => {",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.deviceId).to.eql(pm.variables.get('deviceId') || 'esp32-garden-01');",
+              "  pm.expect(json.zones).to.be.an('array').with.lengthOf(6);",
+              "  pm.expect(json.limits).to.be.an('object');",
+              "});"
             ]
           }
         }
@@ -87,29 +125,22 @@
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "api",
-            "devices",
-            "{{deviceId}}",
-            "config"
-          ]
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "devices", "{{deviceId}}", "config"]
         }
       },
       "response": []
     },
     {
-      "name": "[TC-SP2-T01-05] Device Config - deviceId (404)",
+      "name": "[TC-SP3-T01-04] GET /api/devices/:deviceId/config - Invalid Device (404)",
       "event": [
         {
           "listen": "test",
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Status is 404\", () => pm.response.to.have.status(404));",
-              "pm.test(\"Device not found\", () => pm.expect(pm.response.json().error).to.eql(\"Device not found\"));"
+              "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+              "pm.test('Returns Device not found', () => pm.expect(pm.response.json()).to.eql({ error: 'Device not found' }));"
             ]
           }
         }
@@ -119,34 +150,31 @@
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/api/devices/{{invalidDeviceId}}/config",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "api",
-            "devices",
-            "{{invalidDeviceId}}",
-            "config"
-          ]
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "devices", "{{invalidDeviceId}}", "config"]
         }
       },
       "response": []
     },
     {
-      "name": "[TC-SP2-T01-04] Config Changes - limit",
+      "name": "[TC-SP3-T01-05] GET /config/changes - Default Limit 50 (200 OK)",
       "event": [
         {
           "listen": "test",
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
-              "pm.test(\"Changes is array (<= 20)\", () => {",
-              "    const json = pm.response.json();",
-              "    pm.expect(json.changes).to.be.an(\"array\");",
-              "    pm.expect(json.changes.length).to.be.at.most(20);",
-              "});",
-              ""
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Changes array sorted DESC within default limit 50', () => {",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.deviceId).to.eql(pm.variables.get('deviceId') || 'esp32-garden-01');",
+              "  pm.expect(json.changes).to.be.an('array');",
+              "  pm.expect(json.changes.length).to.be.at.most(50);",
+              "  for (let i = 0; i < json.changes.length; i++) {",
+              "    pm.expect(json.changes[i]).to.have.all.keys('zoneId','threshold','stopThreshold','oldThreshold','oldStopThreshold','updatedAt');",
+              "    if (i > 0) pm.expect(json.changes[i - 1].updatedAt).to.be.at.least(json.changes[i].updatedAt);",
+              "  }",
+              "});"
             ]
           }
         }
@@ -155,37 +183,127 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/changes?limit=20",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "api",
-            "devices",
-            "{{deviceId}}",
-            "config",
-            "changes"
-          ],
-          "query": [
-            {
-              "key": "limit",
-              "value": "20"
-            }
-          ]
+          "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/changes",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "devices", "{{deviceId}}", "config", "changes"]
         }
       },
       "response": []
     },
     {
-      "name": "[TC-SP2-T01-06] Config Changes - limit wrong",
+      "name": "[TC-SP3-T01-06] GET /config/changes?limit=5 - Explicit Limit (200 OK)",
       "event": [
         {
           "listen": "test",
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
-              "pm.test(\"Fallback changes is array\", () => pm.expect(pm.response.json().changes).to.be.an(\"array\"));"
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('At most 5 changes returned', () => pm.expect(pm.response.json().changes.length).to.be.at.most(5));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/changes?limit=5",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "devices", "{{deviceId}}", "config", "changes"],
+          "query": [{ "key": "limit", "value": "5" }]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[TC-SP3-T01-07] GET /config/changes?limit=0 - Lower Clamp to 1 (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('limit=0 clamps to safeLimit=1', () => pm.expect(pm.response.json().changes.length).to.be.at.most(1));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/changes?limit=0",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "devices", "{{deviceId}}", "config", "changes"],
+          "query": [{ "key": "limit", "value": "0" }]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[TC-SP3-T01-08] GET /config/changes?limit=-5 - Negative Clamp to 1 (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('limit=-5 clamps to safeLimit=1', () => pm.expect(pm.response.json().changes.length).to.be.at.most(1));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/changes?limit=-5",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "devices", "{{deviceId}}", "config", "changes"],
+          "query": [{ "key": "limit", "value": "-5" }]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[TC-SP3-T01-09] GET /config/changes?limit=9999 - Upper Clamp to 500 (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('limit=9999 clamps to max 500', () => pm.expect(pm.response.json().changes.length).to.be.at.most(500));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/changes?limit=9999",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "devices", "{{deviceId}}", "config", "changes"],
+          "query": [{ "key": "limit", "value": "9999" }]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[TC-SP3-T01-10] GET /config/changes?limit=abc - Non-numeric Fallback 50 (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Non-numeric limit falls back to 50', () => pm.expect(pm.response.json().changes.length).to.be.at.most(50));"
             ]
           }
         }
@@ -195,36 +313,49 @@
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/changes?limit=abc",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "api",
-            "devices",
-            "{{deviceId}}",
-            "config",
-            "changes"
-          ],
-          "query": [
-            {
-              "key": "limit",
-              "value": "abc"
-            }
-          ]
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "devices", "{{deviceId}}", "config", "changes"],
+          "query": [{ "key": "limit", "value": "abc" }]
         }
       },
       "response": []
     },
     {
-      "name": "[TC-SP2-T01-08] Config Changes - deviceId (404)",
+      "name": "[TC-SP3-T01-11] GET /config/changes?limit= - Empty Limit Fallback 50 (200 OK)",
       "event": [
         {
           "listen": "test",
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Status is 404\", () => pm.response.to.have.status(404));",
-              "pm.test(\"Device not found\", () => pm.expect(pm.response.json().error).to.eql(\"Device not found\"));"
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Empty limit falls back to 50', () => pm.expect(pm.response.json().changes.length).to.be.at.most(50));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/changes?limit=",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "devices", "{{deviceId}}", "config", "changes"],
+          "query": [{ "key": "limit", "value": "" }]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[TC-SP3-T01-12] GET /config/changes - Invalid Device (404)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+              "pm.test('Returns Device not found', () => pm.expect(pm.response.json()).to.eql({ error: 'Device not found' }));"
             ]
           }
         }
@@ -234,36 +365,48 @@
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/api/devices/{{invalidDeviceId}}/config/changes?limit=10",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "api",
-            "devices",
-            "{{invalidDeviceId}}",
-            "config",
-            "changes"
-          ],
-          "query": [
-            {
-              "key": "limit",
-              "value": "10"
-            }
-          ]
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "devices", "{{invalidDeviceId}}", "config", "changes"],
+          "query": [{ "key": "limit", "value": "10" }]
         }
       },
       "response": []
     },
     {
-      "name": "[TC-SP2-T01-07] Health - MQTT disconnect (503)",
+      "name": "[TC-SP3-T01-13] GET /api/unknown-endpoint - Fallback Route (404)",
       "event": [
         {
           "listen": "test",
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Status is 503\", () => pm.response.to.have.status(503));",
-              "pm.test(\"OK = false\", () => pm.expect(pm.response.json().ok).to.eql(false));"
+              "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+              "pm.test('Returns Not found', () => pm.expect(pm.response.json()).to.eql({ error: 'Not found' }));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/unknown-endpoint",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "unknown-endpoint"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[TC-SP3-T01-14] GET /api/health - MQTT Disconnected (503)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 503 when MQTT or DB is down', () => pm.response.to.have.status(503));",
+              "pm.test('ok is false', () => pm.expect(pm.response.json().ok).to.eql(false));"
             ]
           }
         }
@@ -273,14 +416,10 @@
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/api/health",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "api",
-            "health"
-          ]
-        }
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "health"]
+        },
+        "description": "Chạy riêng khi MQTT broker hoặc PostgreSQL mất kết nối để kiểm tra trả về 503 và ok=false."
       },
       "response": []
     }

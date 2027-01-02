@@ -1,6 +1,6 @@
 # Đặc Tả Yêu Cầu Phần Mềm (SRS) — Smart Irrigation System IoT
 
-- **Phiên bản:** `v1.0` *(Tổng hợp baseline phục vụ rà soát Sprint 3 — `2026-12-28`)*
+- **Phiên bản:** `v1.1` *(Đã rà soát Kiến trúc, NFR & FR-01 trong `SP3-T01` — `2026-12-31`)*
 - **Repository:** https://github.com/trieuhoang1212/KiemThuPhanMem_SmartIrrigation
 - **Nguồn đối chiếu:** `Smart-Irrigation-System-IoT/README.md`, `Code/Backend/src/*`, `Code/Frontend/README.md`
 
@@ -12,17 +12,18 @@
 - **Luồng thành phần chính:**
   - `ESP32 / Wokwi` ↔ `Mosquitto MQTT` (`smart-irrigation/.../status` và `.../cmd`) ↔ `Backend Express` ↔ `PostgreSQL (Neon)`
   - `Backend Express` ↔ `Web Dashboard` & `Mobile App` qua **REST (`/api/...`)** và **WebSocket (`/realtime`)**
-  - Dịch vụ ngoài tùy chọn: **Cloudinary** (lưu ảnh zone; thiếu cấu hình thì lưu local `data/uploads`) và **Expo Push / Firebase FCM** (thông báo đẩy).
+  - Dịch vụ ngoài tùy chọn: **Cloudinary** (lưu ảnh zone; thiếu cấu hình thì lưu local `data/uploads`, phục vụ qua `/uploads` với `maxAge: 7d, immutable`).
+  - **Đồng bộ & Dọn dữ liệu định kỳ:** `realtime/sync.ts` áp dụng `SYNC_COOLDOWN_MS = 10_000` (10 giây/khóa) để tránh lặp lệnh đồng bộ MQTT khi telemetry về mỗi 2 giây; `retention.ts` chạy `pruneHistory` lúc khởi động và lặp mỗi 24 giờ.
 
 ---
 
 ## 2. Yêu cầu chức năng (Functional Requirements — 22 API Endpoints)
 
 ### FR-01: Trạng thái hệ thống & Cấu hình chung (`SP3-T01`)
-1. `GET /api/health` (`src/server.ts`): Kiểm tra `SELECT 1` trên PostgreSQL và trạng thái kết nối MQTT (`gateway.connected`). Trả `200` khi cả hai sẵn sàng (`ok: true`), ngược lại trả `503` (`ok: false`). Kèm `devices`, `onlineDevices`, `realtimeClients`.
-2. `GET /api/config` (`src/http/routes/config.ts`, `src/http/config-view.ts`): Trả cấu hình thiết bị mặc định (`DEFAULT_DEVICE_ID = esp32-garden-01`), `soil`, `rainThreshold`, `limits` và đủ 6 zone `T001`–`T006`.
-3. `GET /api/devices/:deviceId/config`: Kiểm tra `:deviceId` qua `router.param("deviceId")` (`src/http/router.ts`); sai trả `404 { "error": "Device not found" }`, đúng trả JSON cấu hình thiết bị.
-4. `GET /api/devices/:deviceId/config/changes?limit=`: Trả lịch sử đổi ngưỡng từ `zone_setting_changes` sắp xếp mới nhất trước; `limit` mặc định `50`, clamp trong `[1, 500]` (không phải số thì fallback về `50`).
+1. `GET /api/health` (`src/server.ts`): Kiểm tra `SELECT 1` trên PostgreSQL và trạng thái kết nối MQTT (`gateway.connected`). Trả `200` khi cả hai sẵn sàng (`ok: true`), ngược lại trả `503` (`ok: false`). Kèm `devices`, `onlineDevices`, `realtimeClients` (ẩn thông tin nhạy cảm DB URL).
+2. `GET /api/config` (`src/http/routes/config.ts`, `src/http/config-view.ts`): Trả cấu hình thiết bị mặc định (`DEFAULT_DEVICE_ID = esp32-garden-01`), `soil`, `rainThreshold`, `limits` (12 trường) và đủ 6 zone `T001`–`T006`. Lưu ý: `zones[].crop` lấy từ `zone_profiles.description` khi có hồ sơ, và `plantedAt`, `harvestDays`, `notes` chỉ xuất hiện khi zone có bản ghi trong `zone_profiles`.
+3. `GET /api/devices/:deviceId/config`: Kiểm tra `:deviceId` qua `router.param("deviceId")` (`src/http/router.ts`); sai trả `404 { "error": "Device not found" }`, đúng trả JSON cấu hình thiết bị (`buildDeviceConfig`). Route không khớp khác trả `404 { "error": "Not found" }`.
+4. `GET /api/devices/:deviceId/config/changes?limit=`: Trả lịch sử đổi ngưỡng từ `zone_setting_changes` *(chỉ ghi nhận khi `threshold` hoặc `stopThreshold` thay đổi)*, sắp xếp `changed_at DESC`; `limit` không hợp lệ/rỗng (`queryNumber` trả `undefined`) fallback về `50`, còn giá trị số được clamp trong `[1, 500]` (ví dụ `0` hoặc `-5` → `1`, `9999` → `500`, vẫn trả `200`).
 
 ### FR-02: Cấu hình đất, Ngưỡng mưa & Gợi ý tưới (`SP3-T02`)
 1. `PUT /api/devices/:deviceId/config/soil`: Chỉ chấp nhận `soil` thuộc `["Đất phù sa", "Đất đỏ bazan", "Đất cát"]` (`src/garden-settings-repository.ts`); sai trả `400 { "error": "soil is not supported" }`.
@@ -71,7 +72,7 @@
 3. **An toàn vận hành:**
    - Thời gian tưới mục tiêu giới hạn `10–600 giây` (firmware tự ngắt tối đa `10 phút`, nghỉ cooldown `2 phút`); khoảng cách `stopThreshold - threshold >= 10`; chặn bơm khi bồn cạn hoặc Weather Gate kích hoạt khi mưa.
 4. **Bảo mật & Giới hạn dữ liệu:**
-   - CORS chỉ cho phép `WEB_ORIGIN` và `localhost`/`127.0.0.1`; JSON body giới hạn `16kb`; ảnh upload giới hạn `4mb` (`JPEG/PNG/WebP`) và chống path traversal khi xoá file; tự dọn lịch sử quá `30 ngày` (`DB_RETENTION_DAYS`).
+   - CORS chỉ cho phép `WEB_ORIGIN` và `localhost`/`127.0.0.1`; JSON body giới hạn `16kb` (JSON lỗi trả `400 { "error": "Invalid JSON body" }`); ảnh upload giới hạn `4mb` (`JPEG/PNG/WebP`, vượt giới hạn trả `413 { "error": "Internal server error" }`) và chống path traversal khi xoá file; `DB_RETENTION_DAYS` bắt buộc là số nguyên dương `> 0` (mặc định `30`), tự dọn lịch sử (`telemetry_samples` cascade `telemetry_zone_samples`, `command_log`, `zone_setting_changes`, `watering_runs`) nhưng giữ nguyên `push_tokens`, `zone_settings`, `zone_profiles`, `garden_settings`, `latest_telemetry`.
 
 ---
 

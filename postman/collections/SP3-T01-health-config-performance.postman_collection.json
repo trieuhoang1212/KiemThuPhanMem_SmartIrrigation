@@ -1,0 +1,119 @@
+{
+  "info": {
+    "_postman_id": "d8f20110-1001-4a91-9e12-300000000001",
+    "name": "SP3-T01 - Health & Garden Config (Performance)",
+    "description": "Collection chay Postman Performance Testing (5 VUs & 10 VUs, 1 phut) cho 4 endpoint an toan cua cum Health & Garden Config (SP3-T01).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3001",
+      "type": "string"
+    },
+    {
+      "key": "deviceId",
+      "value": "esp32-garden-01",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "[PERF-01] GET /api/health",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "health"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[PERF-02] GET /api/config",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/config",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "config"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[PERF-03] GET /api/devices/:deviceId/config",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "devices", "{{deviceId}}", "config"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[PERF-04] GET /api/devices/:deviceId/config/changes?limit=20",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/changes?limit=20",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "devices", "{{deviceId}}", "config", "changes"],
+          "query": [{ "key": "limit", "value": "20" }]
+        }
+      },
+      "response": []
+    }
+  ]
+}
