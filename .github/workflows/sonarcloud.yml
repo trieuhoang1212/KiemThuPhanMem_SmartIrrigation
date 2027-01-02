@@ -1,0 +1,49 @@
+name: SP4 SonarQube Quality Gate & TypeCheck
+
+on:
+  push:
+    branches:
+      - SP4
+      - main
+      - "feat/SP4-*"
+  pull_request:
+    branches:
+      - SP4
+      - main
+
+jobs:
+  typecheck_and_sonar:
+    name: TypeCheck & SonarQube Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Backend TypeScript TypeCheck
+        working-directory: Smart-Irrigation-System-IoT/Code/Backend
+        run: |
+          npm ci
+          npx tsc --noEmit
+
+      - name: Run SonarCloud / SonarQube Scan
+        if: ${{ env.HAS_SONAR_TOKEN == 'true' }}
+        uses: SonarSource/sonarqube-scan-action@v4
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+      - name: Notice if SONAR_TOKEN is not configured yet
+        if: ${{ env.HAS_SONAR_TOKEN != 'true' }}
+        run: |
+          echo "SONAR_TOKEN secret chưa được cấu hình trong GitHub Repo Settings -> Secrets -> Actions."
+          echo "Sau khi thêm SONAR_TOKEN từ SonarCloud (hoặc SONAR_HOST_URL cho SonarQube Server), bước scan sẽ tự chạy ở mọi push/PR trên SP4."
+    env:
+      HAS_SONAR_TOKEN: ${{ secrets.SONAR_TOKEN != '' }}

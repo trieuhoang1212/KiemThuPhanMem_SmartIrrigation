@@ -1,0 +1,6 @@
+Sprint,Task ID,Assignee,Status,Commit GitHub,Trụ cột SonarQube,Before -> After (Bugs/Hotspots/Smells),Kiểm tra Regression (tsc/lint/Postman),Đánh giá trình bày T6,Ghi chú báo cáo thứ 7
+Sprint 4,SP4-T01,Nguyễn Hoàng Triều,To Do,feat/SP4-T01-sonar-ci-config,Quality Gate & CI/CD,Pending,Pending,Pending,Tổng hợp sau tối thứ 6 (2027-01-08)
+Sprint 4,SP4-T02,Nguyễn Trọng Đăng,To Do,feat/SP4-T02-sonar-maintainability-advice,Code Smells & Complexity,Pending,Pending,Pending,Tổng hợp sau tối thứ 6 (2027-01-08)
+Sprint 4,SP4-T03,Nguyễn Quốc Huy,To Do,feat/SP4-T03-sonar-security-zones-web,Security Hotspots & Bugs SP3,Pending,Pending,Pending,Tổng hợp sau tối thứ 6 (2027-01-08)
+Sprint 4,SP4-T04,Nguyễn Minh Chung,To Do,feat/SP4-T04-sonar-reliability-realtime,Reliability (Bugs & Async),Pending,Pending,Pending,Tổng hợp sau tối thứ 6 (2027-01-08)
+Sprint 4,SP4-T05,Nguyễn Lê Gia Bảo,To Do,feat/SP4-T05-sonar-duplication-coverage-push,Duplications & Coverage,Pending,Pending,Pending,Tổng hợp sau tối thứ 6 (2027-01-08)

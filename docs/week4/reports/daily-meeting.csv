@@ -1,0 +1,6 @@
+Ngày,Thành viên,Vai trò,Hôm qua làm gì,Hôm nay làm gì,Vướng mắc (Blocker)
+2027-01-04,Nguyễn Hoàng Triều,Leader,"Tổng kết & push Sprint 3 lên SP3","Tạo nhánh SP4, dựng sonar-project.properties & GitHub Actions, viết hướng dẫn SonarQube và phân công SP4-T01..05",Không
+2027-01-04,Nguyễn Trọng Đăng,Thành viên,"Hoàn tất SP3-T02 (10/10 Pass)","Đọc hướng dẫn SonarQube, tạo branch SP4-T02, kiểm tra Code Smells & Cognitive Complexity trong zone-advice.ts",
+2027-01-04,Nguyễn Quốc Huy,Thành viên,"Hoàn tất SP3-T03 (49/49 Pass)","Tạo branch SP4-T03, rà soát Security Hotspots uploads.ts/Web và sửa 2 bug Sprint 3",
+2027-01-04,Nguyễn Minh Chung,Thành viên,"Hoàn tất SP3-T04 (14/14 Pass)","Tạo branch SP4-T04, kiểm tra Bugs & async/await trong telemetry/commands/realtime/mqtt-gateway",
+2027-01-04,Nguyễn Lê Gia Bảo,Thành viên,"Hoàn tất SP3-T05 (5 VUs & FR-05)","Tạo branch SP4-T05, kiểm tra Secrets/Duplication ở alerts.ts & Mobile Expo và tìm hiểu Coverage",
