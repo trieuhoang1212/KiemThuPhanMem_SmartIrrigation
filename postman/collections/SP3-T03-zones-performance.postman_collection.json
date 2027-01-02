@@ -1,0 +1,151 @@
+{
+  "info": {
+    "name": "SP3-T03 - Zones & Photos (Performance)",
+    "description": "Collection an toàn cho Postman Performance Testing (SP3-T03 - Nguyễn Quốc Huy): đo hiệu năng 3 API quản lý Zone & Ảnh trên T001 với giá trị cố định (không làm phình bảng zone_setting_changes).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3001"
+    },
+    {
+      "key": "deviceId",
+      "value": "esp32-garden-01"
+    },
+    {
+      "key": "zoneId",
+      "value": "T001"
+    }
+  ],
+  "item": [
+    {
+      "name": "PERF-01 - PUT Zone T001 (fixed valid config)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"threshold\": 60,\n  \"stopThreshold\": 80,\n  \"flowLitersPerHour\": 48,\n  \"targetLiters\": 0.8,\n  \"name\": \"Rau muống\",\n  \"crop\": \"Chậu ẩm liên tục\",\n  \"group\": \"Rau ăn lá\",\n  \"notes\": \"SP3-T03 perf\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/{{zoneId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "devices",
+            "{{deviceId}}",
+            "config",
+            "zones",
+            "{{zoneId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PERF-02 - POST Photo T001 (PNG 136B)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Has photoUrl', () => pm.expect(pm.response.json().photoUrl).to.be.a('string'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "image/png"
+          }
+        ],
+        "body": {
+          "mode": "file",
+          "file": {
+            "src": "postman/fixtures/sample-zone.png"
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/{{zoneId}}/photo",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "devices",
+            "{{deviceId}}",
+            "config",
+            "zones",
+            "{{zoneId}}",
+            "photo"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PERF-03 - DELETE Photo T001",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('photoUrl is null', () => pm.expect(pm.response.json().photoUrl).to.be.null);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/devices/{{deviceId}}/config/zones/{{zoneId}}/photo",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "devices",
+            "{{deviceId}}",
+            "config",
+            "zones",
+            "{{zoneId}}",
+            "photo"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
