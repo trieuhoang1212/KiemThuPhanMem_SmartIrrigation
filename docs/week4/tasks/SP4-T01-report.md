@@ -15,9 +15,9 @@
 | :---: | :--- | :---: | :---: | :--- |
 | **B1** | Tạo nhánh `SP4`, cấu hình `sonar-project.properties` & `.github/workflows/sonarcloud.yml`, viết hướng dẫn + template cho nhóm | `Done` | `2027-01-02` | Commit `1517eb4` + template chuẩn |
 | **B2** | Kích hoạt `SONAR_TOKEN`, chạy **Baseline Scan** & điền số liệu Before cho toàn repo | `Pending` | — | — |
-| **B3** | Audit & sửa cảnh báo SonarQube ở `server.ts` / `config.ts` / `retention.ts` + sửa lỗi HTTP `413` từ Sprint 3 | `Pending` | — | — |
-| **B4** | Chạy lại `npx tsc --noEmit` + **Postman `SP3-T01` (`14/14`)** & chạy Re-scan After | `Pending` | — | — |
-| **B5** | Hoàn thiện mục 2–6 của báo cáo này & tổng hợp Quality Gate cho cả nhóm | `Pending` | — | — |
+| **B3** | Audit & sửa cảnh báo SonarQube ở `server.ts` / `config.ts` / `retention.ts` + sửa hết các tồn đọng `SP3-T01` (HTTP `413`, cấu hình MQTT broker ổn định, đồng bộ Master 22 API) | `Pending` | — | — |
+| **B4** | Chạy lại `npx tsc --noEmit` + chạy trực tiếp **Postman Runner (`14/14` & Perf)** với MQTT thật + Re-scan After | `Pending` | — | — |
+| **B5** | Hoàn thiện mục 2–6 của báo cáo này theo khuôn [WEEKLY_MEMBER_SRS_REPORT_TEMPLATE.md](../../common/WEEKLY_MEMBER_SRS_REPORT_TEMPLATE.md), xuất `.pdf` & tổng hợp Quality Gate cho nhóm | `Pending` | — | — |
 
 ---
 
@@ -45,11 +45,13 @@
 
 ---
 
-## 4. Xử lý lỗi tồn đọng từ Sprint 3
+## 4. Xử lý lỗi & Phần chưa hoàn chỉnh từ `SP3-T01` chuyển sang `SP4`
 
-| Hạng mục tồn đọng | Tình trạng (`Fixed` / `N/A`) | Mô tả cách sửa & Commit |
+| Hạng mục tồn đọng | Tình trạng (`Fixed` / `Pending`) | Mô tả cách sửa / Hoàn thiện & Commit |
 | :--- | :---: | :--- |
-| `server.ts`: Upload ảnh vượt `4mb` trả HTTP `413` nhưng JSON đang báo `{ "error": "Internal server error" }` | `Pending` | *(Cập nhật error handler để trả message chuẩn `Payload too large` cho status `413`)* |
+| 1) `server.ts:83-99`: Upload ảnh vượt `4mb` trả HTTP `413` nhưng JSON đang báo `{ "error": "Internal server error" }` | `Pending` | *(Cập nhật error handler trả message chuẩn `"Payload too large"` cho status `413`)* |
+| 2) `test.mosquitto.org:1883` bị `ETIMEDOUT` khi chạy `SP3-T01` (phải giả lập broker cục bộ & chạy bằng Node runner) | `Pending` | *(Chốt cấu hình MQTT broker ổn định trong `.env.example`/hướng dẫn và chạy lại trực tiếp trên Postman Desktop Runner)* |
+| 3) Đồng bộ Master Collection `Smart-Irrigation-All-22-Endpoints` & chuẩn hóa báo cáo `.pdf` theo khuôn chung | `Pending` | *(Gộp lại đủ case/assertion mới từ `SP3-T02..T05` và xuất báo cáo `.pdf` theo [WEEKLY_MEMBER_SRS_REPORT_TEMPLATE.md](../../common/WEEKLY_MEMBER_SRS_REPORT_TEMPLATE.md))* |
 
 ---
 
