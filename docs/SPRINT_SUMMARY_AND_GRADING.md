@@ -9,12 +9,12 @@
 
 ## 1. Đã làm được gì qua từng Sprint?
 
-| Sprint | Thời gian | Nhánh lưu trữ | Kết quả chính đã hoàn thành |
-| :--- | :---: | :--- | :--- |
-| **Sprint 1 (`SP1`)** | `2026-12-14` → `2026-12-19` | `docs/SP1-T01-scrum-workflow` | - Dựng repo GitHub, phân quyền đủ 5 thành viên.<br>- Cài đặt & chạy thành công Backend/Frontend trên **`5/5` máy cá nhân**.<br>- Chuẩn hóa quy trình Scrum (`SCRUM_WORKFLOW.md`) và `SRS v0.1`. |
-| **Sprint 2 (`SP2`)** | `2026-12-21` → `2026-12-26` | `SP2` | - Bao phủ đủ **`22/22` REST API** trên Postman (`54` requests; `41/54` chạy Pass, `40` requests có `pm.test`).<br>- Lập `SRS v0.2` đặc tả 22 endpoints.<br>- Hợp nhất `5/5` nhánh thành viên vào `SP2`. |
-| **Sprint 3 (`SP3`)** | `2026-12-28` → `2027-01-02` | `SP3` | - Vá dứt điểm phần thiếu Tuần 2 (`T02`, `T04`, `T05`); **`5/5` cụm đều có kết quả Functional Pass** & **Performance (`5/10 VUs`)**.<br>- Gộp **Master Collection `22/22` API** (`Smart-Irrigation-All-22-Endpoints`).<br>- Rà soát đối chiếu toàn bộ Code ↔ `SRS.md` (`v1.2`), phát hiện **4 nhóm bug/điểm nghẽn thực tế** trong Backend. |
-| **Sprint 4 (`SP4` — Kế hoạch)** | `2027-01-04` → `2027-01-09` | `SP4` | - Tích hợp **SonarQube / SonarCloud + GitHub Actions CI/CD** (`sonar-project.properties`, `sonarcloud.yml`).<br>- Chuyển sang chu trình **`Test → Fix Bug → Re-test (After < Before)`**, giao trực tiếp các bug lộ ra từ Tuần 3 cho từng thành viên sửa và đo Unit Test Coverage (`node --test`). |
+| Sprint | Thời gian | Folder tóm tắt trên `main` | Nhánh chi tiết | Kết quả chính đã hoàn thành |
+| :--- | :---: | :--- | :--- | :--- |
+| **Sprint 1 (`SP1`)** | `2026-12-14` → `2026-12-19` | [week1/](./week1/sp1-summary.md) · [CSV](./week1/sp1-grading.csv) | `docs/SP1-T01-scrum-workflow` | - Dựng repo GitHub, phân quyền đủ 5 thành viên.<br>- Cài đặt & chạy thành công Backend/Frontend trên **`5/5` máy cá nhân**.<br>- Chuẩn hóa quy trình Scrum (`SCRUM_WORKFLOW.md`) và `SRS v0.1`. |
+| **Sprint 2 (`SP2`)** | `2026-12-21` → `2026-12-26` | [week2/](./week2/sp2-summary.md) · [CSV](./week2/sp2-grading.csv) | `SP2` | - Bao phủ đủ **`22/22` REST API** trên Postman (`54` requests; `41/54` chạy Pass, `40` requests có `pm.test`).<br>- Lập `SRS v0.2` đặc tả 22 endpoints.<br>- Hợp nhất `5/5` nhánh thành viên vào `SP2`. |
+| **Sprint 3 (`SP3`)** | `2026-12-28` → `2027-01-02` | [week3/](./week3/sp3-summary.md) · [CSV](./week3/sp3-grading.csv) | `SP3` | - Vá dứt điểm phần thiếu Tuần 2 (`T02`, `T04`, `T05`); **`5/5` cụm đều có kết quả Functional Pass** & **Performance (`5/10 VUs`)**.<br>- Gộp **Master Collection `22/22` API** (`Smart-Irrigation-All-22-Endpoints`).<br>- Rà soát đối chiếu toàn bộ Code ↔ `SRS.md` (`v1.2`), phát hiện **4 nhóm bug/điểm nghẽn thực tế** trong Backend. |
+| **Sprint 4 (`SP4` — Kế hoạch)** | `2027-01-04` → `2027-01-09` | [week4/](./week4/sp4-summary.md) · [CSV](./week4/sp4-tasks.csv) | `SP4` | - Tích hợp **SonarQube / SonarCloud + GitHub Actions CI/CD** (`sonar-project.properties`, `sonarcloud.yml`).<br>- Chuyển sang chu trình **`Test → Fix Bug → Re-test (After < Before)`**, giao trực tiếp các bug lộ ra từ Tuần 3 cho từng thành viên sửa và đo Unit Test Coverage (`node --test`). |
 
 ---
 

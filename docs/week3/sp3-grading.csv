@@ -1,0 +1,6 @@
+Tuần,Task ID,Thành viên,Trạng thái,Điểm SP3,Lý do trừ điểm
+SP3,SP3-T01,Nguyễn Hoàng Triều,Done,9.0,"Local MQTT + Node runner thay Postman CLI (-0.5); chưa kịp công bố SonarQube T6 (-0.5)"
+SP3,SP3-T02,Nguyễn Trọng Đăng,Done,8.5,"Dính file rác Frontend/package-lock.json (-0.5); chưa cập nhật bảng chung (-1.0)"
+SP3,SP3-T03,Nguyễn Quốc Huy,Done,9.5,Mới chạy 5 VUs chưa chạy 10 VUs (-0.5)
+SP3,SP3-T04,Nguyễn Minh Chung,Done,9.0,Chưa tự cập nhật week3-tasks/daily/sprint-report (-1.0)
+SP3,SP3-T05,Nguyễn Lê Gia Bảo,Done,7.5,"Chưa chạy 10 VUs (-0.5); thiếu SP3-T05-report.md & collection mới (-1.0); lỗi CSV/MD (-1.0)"

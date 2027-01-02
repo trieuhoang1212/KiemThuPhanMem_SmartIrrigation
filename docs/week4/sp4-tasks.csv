@@ -1,0 +1,6 @@
+Task ID,Story Points,Assignee,Trụ cột SonarQube,Mục tiêu chính & Bug Fix,Due date,Status
+SP4-T01,5,Nguyễn Hoàng Triều,Quality Gate & GitHub CI/CD,"Dựng SonarQube CI, Baseline/Re-scan, fix HTTP 413 server.ts, chốt MQTT ổn định & đồng bộ Master 22 API",2027-01-08,To Do
+SP4-T02,5,Nguyễn Trọng Đăng,Code Smells & Cognitive Complexity,"Refactor zone-advice.ts/config-view.ts, tối ưu POST /advice/apply & re-test 10/10 Postman",2027-01-08,To Do
+SP4-T03,5,Nguyễn Quốc Huy,Security Hotspots & Bugs SP3,"Review Hotspots uploads.ts/Web, fix zones.ts:169-186 & race condition ảnh, re-test 49/49 Postman",2027-01-08,To Do
+SP4-T04,5,Nguyễn Minh Chung,Reliability (Bugs & Async/Error),"Audit & fix Bugs async/null-check/SQL trong telemetry/commands/realtime/mqtt-gateway",2027-01-08,To Do
+SP4-T05,5,Nguyễn Lê Gia Bảo,Duplications Secrets & Coverage,"Audit Secrets/Duplication alerts.ts/Mobile, kiểm tra notifications/test, thử Coverage node --test & report Push",2027-01-08,To Do

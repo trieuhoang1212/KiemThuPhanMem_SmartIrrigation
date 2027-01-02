@@ -1,0 +1,6 @@
+Tuần,Task ID,Thành viên,Trạng thái,Điểm SP2,Lý do trừ điểm
+SP2,SP2-T01,Nguyễn Hoàng Triều,Done,9.5,Chưa hẹn được họp nhóm chung tối T6 (-0.5)
+SP2,SP2-T02,Nguyễn Trọng Đăng,In Progress,5.0,"Sai thư mục & body (-2.0); 0 pm.test & chưa chạy (-2.0); thiếu bảng TC (-1.0)"
+SP2,SP2-T03,Nguyễn Quốc Huy,Done,10.0,Không
+SP2,SP2-T04,Nguyễn Minh Chung,Testing,8.0,"Thiếu pm.test (-1.0); thiếu case 200/202/lỗi (-1.0)"
+SP2,SP2-T05,Nguyễn Lê Gia Bảo,In Progress,6.5,"Trễ 1 ngày có phép do nhập viện (-0.5); 8/8 case Pending (-3.0)"

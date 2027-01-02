@@ -16,12 +16,12 @@ Repository môn **Kiểm thử phần mềm** cho hệ thống **Smart Irrigatio
 
 ## 2. Cấu trúc các nhánh Sprint (`SP1` → `SP4`)
 
-| Giai đoạn | Nhánh Git | Nội dung trọng tâm |
-| :--- | :--- | :--- |
-| **Sprint 1 (Tuần 1)** | `docs/SP1-T01-scrum-workflow` | Thiết lập repo, quy trình Scrum, `SRS v0.1`, cài đặt & chạy FE/BE trên `5/5` máy. |
-| **Sprint 2 (Tuần 2)** | `SP2` | Bộ Postman bước đầu cho `22/22` REST API (`54` requests), `SRS v0.2`, tổng kết Tuần 2. |
-| **Sprint 3 (Tuần 3)** | `SP3` | Hoàn thiện `pm.test`, chạy **Performance (`5/10 VUs`)**, rà soát toàn bộ **`SRS v1.2`**, gộp Master Collection `22/22` API. |
-| **Sprint 4 (Tuần 4 — Kế hoạch)** | `SP4` | Áp dụng **SonarQube / SonarCloud + GitHub Actions CI/CD**, tự fix toàn bộ bug lộ ra ở Tuần 3 (`After < Before`). |
+| Giai đoạn | Thư mục tóm tắt (`main`) | Nhánh chi tiết | Nội dung trọng tâm |
+| :--- | :--- | :--- | :--- |
+| **Sprint 1 (Tuần 1)** | [docs/week1/](./docs/week1/sp1-summary.md) | `docs/SP1-T01-scrum-workflow` | Thiết lập repo, quy trình Scrum, `SRS v0.1`, cài đặt & chạy FE/BE trên `5/5` máy. |
+| **Sprint 2 (Tuần 2)** | [docs/week2/](./docs/week2/sp2-summary.md) | `SP2` | Bộ Postman bước đầu cho `22/22` REST API (`54` requests), `SRS v0.2`, tổng kết Tuần 2. |
+| **Sprint 3 (Tuần 3)** | [docs/week3/](./docs/week3/sp3-summary.md) | `SP3` | Hoàn thiện `pm.test`, chạy **Performance (`5/10 VUs`)**, rà soát toàn bộ **`SRS v1.2`**, gộp Master Collection `22/22` API. |
+| **Sprint 4 (Tuần 4 — Kế hoạch)** | [docs/week4/](./docs/week4/sp4-summary.md) | `SP4` | Áp dụng **SonarQube / SonarCloud + GitHub Actions CI/CD**, tự fix toàn bộ bug lộ ra ở Tuần 3 (`After < Before`). |
 
 ---
 
