@@ -1,0 +1,664 @@
+{
+  "info": {
+    "name": "SP3-T04 - Telemetry & Commands (v3)",
+    "description": "Nguyen Minh Chung. Performance: 02A and 05A only. 04A: test database only. 06A and 06C: simulator in auto mode. 06D: run separately with MQTT offline.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "ce5ee098-7aa4-43af-bc4b-df9710ba526f"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3001"
+    },
+    {
+      "key": "deviceId",
+      "value": "esp32-garden-01"
+    },
+    {
+      "key": "zoneId",
+      "value": "T001"
+    }
+  ],
+  "item": [
+    {
+      "name": "01A - GET Latest Telemetry - Success",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/devices/{{deviceId}}/telemetry/latest",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "devices",
+            "{{deviceId}}",
+            "telemetry",
+            "latest"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"01A HTTP 200\", () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"01A JSON\", () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.deviceId).to.equal(pm.variables.get(\"deviceId\"));",
+              "    pm.expect(body.temperature).to.be.a(\"number\");",
+              "    pm.expect(body.humidity).to.be.a(\"number\");",
+              "    pm.expect(body.zones).to.be.an(\"array\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "id": "0f4ecfbf-fab7-4a3e-bd5e-2d99ed5ac360"
+    },
+    {
+      "name": "01B - GET Latest Telemetry - Not Found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/devices/no-such-device/telemetry/latest",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "devices",
+            "no-such-device",
+            "telemetry",
+            "latest"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"01B HTTP 404\", () => {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "pm.test(\"01B JSON\", () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.error).to.equal(\"Device not found\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "id": "77a0d80a-4751-49da-aa57-4718d95f5965"
+    },
+    {
+      "name": "02A - GET Telemetry History - Success",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/devices/{{deviceId}}/telemetry/history?limit=100&bucketMs=1000",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "devices",
+            "{{deviceId}}",
+            "telemetry",
+            "history"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "100"
+            },
+            {
+              "key": "bucketMs",
+              "value": "1000"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"02A HTTP 200\", () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"02A JSON\", () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.deviceId).to.equal(pm.variables.get(\"deviceId\"));",
+              "    pm.expect(body.bucketMs).to.equal(1000);",
+              "    pm.expect(body.samples).to.be.an(\"array\");",
+              "    pm.expect(body.count).to.equal(body.samples.length);",
+              "    pm.expect(body.from).to.be.below(body.to);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "id": "e383d5cd-3668-49c2-9328-5bd38363fe9f"
+    },
+    {
+      "name": "02B - GET Telemetry History - Invalid Range",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/devices/{{deviceId}}/telemetry/history?from=2000&to=1000",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "devices",
+            "{{deviceId}}",
+            "telemetry",
+            "history"
+          ],
+          "query": [
+            {
+              "key": "from",
+              "value": "2000"
+            },
+            {
+              "key": "to",
+              "value": "1000"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"02B HTTP 400\", () => {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "pm.test(\"02B JSON\", () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.error).to.equal(\"from must be earlier than to\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "id": "196c7cf3-bb58-499d-90f5-935bef96cf75"
+    },
+    {
+      "name": "03A - GET Watering - Success",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/devices/{{deviceId}}/watering",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "devices",
+            "{{deviceId}}",
+            "watering"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"03A HTTP 200\", () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"03A JSON\", () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.deviceId).to.equal(pm.variables.get(\"deviceId\"));",
+              "    pm.expect(body.zones).to.be.an(\"array\").with.lengthOf(6);",
+              "    body.zones.forEach(zone => {",
+              "        pm.expect(zone.zoneId).to.be.a(\"string\");",
+              "        pm.expect(zone).to.have.property(\"lastRun\");",
+              "        pm.expect(zone.todayLiters).to.be.a(\"number\");",
+              "        pm.expect(zone.todayRuns).to.be.a(\"number\");",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "id": "1dc5b01d-2640-462b-8db0-1c27a3a11842"
+    },
+    {
+      "name": "03B - GET Watering - Unknown Device",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/devices/no-such-device/watering",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "devices",
+            "no-such-device",
+            "watering"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"03B HTTP 404\", () => {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "pm.test(\"03B JSON\", () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.error).to.equal(\"Device not found\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "id": "e671b264-f06d-4c41-8073-0dba78479b38"
+    },
+    {
+      "name": "04A - DELETE History - Test DB Only",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/devices/{{deviceId}}/history?days=365",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "devices",
+            "{{deviceId}}",
+            "history"
+          ],
+          "query": [
+            {
+              "key": "days",
+              "value": "365"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"04A HTTP 200\", () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"04A JSON\", () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.deviceId).to.equal(pm.variables.get(\"deviceId\"));",
+              "    pm.expect(body.days).to.equal(365);",
+              "    pm.expect(body.cutoff).to.be.a(\"number\");",
+              "    [\"samples\", \"commands\", \"changes\", \"runs\"].forEach(field => {",
+              "        pm.expect(body.removed[field]).to.be.a(\"number\");",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "id": "66364b02-5271-4adf-ada8-303fd5823cf2"
+    },
+    {
+      "name": "04B - DELETE History - Invalid Days",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/devices/{{deviceId}}/history?days=0",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "devices",
+            "{{deviceId}}",
+            "history"
+          ],
+          "query": [
+            {
+              "key": "days",
+              "value": "0"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"04B HTTP 400\", () => {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "pm.test(\"04B JSON\", () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.error).to.equal(\"days must be an integer between 1 and 365\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "id": "4ef49617-e6a2-46c3-9505-7bd914073670"
+    },
+    {
+      "name": "05A - GET Commands - Success",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/devices/{{deviceId}}/commands?limit=100",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "devices",
+            "{{deviceId}}",
+            "commands"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"05A HTTP 200\", () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"05A JSON\", () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.deviceId).to.equal(pm.variables.get(\"deviceId\"));",
+              "    pm.expect(body.commands).to.be.an(\"array\");",
+              "    pm.expect(body.commands.length).to.be.at.most(100);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "id": "b491b1dd-476e-4f4c-bc0e-e65122c4a580"
+    },
+    {
+      "name": "05B - GET Commands - Unknown Device",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/devices/no-such-device/commands",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "devices",
+            "no-such-device",
+            "commands"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"05B HTTP 404\", () => {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "pm.test(\"05B JSON\", () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.error).to.equal(\"Device not found\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "id": "85d4a002-d6f5-4989-b27e-4eb49ea7a692"
+    },
+    {
+      "name": "06A - POST MODE_AUTO - MQTT Online",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"action\":\"MODE_AUTO\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/devices/{{deviceId}}/commands",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "devices",
+            "{{deviceId}}",
+            "commands"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"06A HTTP 202\", () => {",
+              "    pm.response.to.have.status(202);",
+              "});",
+              "pm.test(\"06A JSON\", () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.deviceId).to.equal(pm.variables.get(\"deviceId\"));",
+              "    pm.expect(body.accepted).to.equal(true);",
+              "    pm.expect(body.appliedRemotely).to.equal(true);",
+              "    pm.expect(body.commandId).to.be.a(\"string\").and.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "id": "0ed5074e-73ce-4731-8594-6dabb188bfa3"
+    },
+    {
+      "name": "06B - POST Commands - Invalid Action",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"INVALID\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/devices/{{deviceId}}/commands",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "devices",
+            "{{deviceId}}",
+            "commands"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"06B HTTP 400\", () => {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "pm.test(\"06B JSON\", () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.error).to.equal(\"Invalid command or zoneId\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "id": "248c682e-0369-4f64-8393-8f47db803738"
+    },
+    {
+      "name": "06C - POST Pump ON - Auto Mode Conflict",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"PUMP_ON\",\n  \"zoneId\": \"{{zoneId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/devices/{{deviceId}}/commands",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "devices",
+            "{{deviceId}}",
+            "commands"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"06C HTTP 409\", () => {",
+              "    pm.response.to.have.status(409);",
+              "});",
+              "pm.test(\"06C JSON\", () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.error).to.equal(\"Pump control requires manual mode\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "id": "281b4056-8e31-4083-be02-6a2f6e9f7ccb"
+    },
+    {
+      "name": "06D - POST MODE_AUTO - MQTT Offline",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"action\":\"MODE_AUTO\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/devices/{{deviceId}}/commands",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "devices",
+            "{{deviceId}}",
+            "commands"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"06D HTTP 503\", () => {",
+              "    pm.response.to.have.status(503);",
+              "});",
+              "pm.test(\"06D JSON\", () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.error).to.equal(\"MQTT unavailable\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "id": "c51db9d9-e8c3-406c-9a1f-d7ea635bdb89"
+    }
+  ]
+}
