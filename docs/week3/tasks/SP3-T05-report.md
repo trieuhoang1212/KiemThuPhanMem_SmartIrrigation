@@ -20,4 +20,4 @@
 ## 3. Rà soát SRS (`FR-05`)
 Đã đối chiếu với `http/routes/push.ts`, `push.ts`, `push-repository.ts`, `alerts.ts` và cập nhật trạng thái **Khớp (đã vá SRS v1.2)** trong `docs/week3/tasks/srs-review-checklist.md`:
 - Khớp `GET`, `POST` (`isExpoPushToken`, `ios`/`android`, `201`/`400`), `DELETE` (`query` ưu tiên `body`, `400`/`200`), `POST /notifications/test` (`409` khi chưa có token).
-- Đã bổ sung: `notifications/test` hardcode nội dung `Greenflow`, ngưỡng dự báo mưa `>= 40%`, gộp thiếu ẩm/tưới, và cooldown trên RAM (`1m/5m/10m/30m/60m`).
+- Đã bổ sung: `notifications/test` hardcode nội dung `Greenflow`, ngưỡng dự báo mưa `>= 40%`, gộp thiếu ẩm/tưới, và cooldown trên RAM (`1m/5m/10m/30m/60m`). 
