@@ -1,0 +1,6 @@
+Thành viên,Vai trò,Điểm SP1,Lý do trừ SP1,Điểm SP2,Lý do trừ SP2,Điểm SP3,Lý do trừ SP3,Điểm TB 3 Tuần,Xếp loại
+Nguyễn Hoàng Triều,Leader (T01),10.0,Không,9.5,"Chưa hẹn được họp nhóm chung tối T6 (2026-12-25)",9.0,"Chạy local MQTT + Node runner thay Postman CLI (-0.5); chưa kịp công bố SonarQube T6 (-0.5)",9.50,Xuất sắc
+Nguyễn Quốc Huy,Thành viên (T03),9.0,"Chưa nắm sâu luồng code bên trong (-1.0)",10.0,Không,9.5,"Mới chạy Performance 5 VUs chưa chạy 10 VUs (-0.5)",9.50,Xuất sắc
+Nguyễn Minh Chung,Thành viên (T04),9.0,"Chưa nắm sâu luồng code bên trong (-1.0)",8.0,"Thiếu pm.test (-1.0); thiếu case 200/202/lỗi (-1.0)",9.0,"Chưa tự cập nhật week3-tasks/daily/sprint-report (-1.0)",8.67,Giỏi
+Nguyễn Lê Gia Bảo,Thành viên (T05),9.0,"Chưa nắm sâu luồng code bên trong (-1.0)",6.5,"Trễ 1 ngày có phép do nhập viện (-0.5); 8/8 case còn Pending chưa chạy (-3.0)",7.5,"Chưa chạy 10 VUs (-0.5); thiếu SP3-T05-report.md & collection mới (-1.0); lỗi CSV/MD & thiếu week3-tasks (-1.0)",7.67,Khá
+Nguyễn Trọng Đăng,Thành viên (T02),9.0,"Chưa nắm sâu luồng code bên trong (-1.0)",5.0,"Sai thư mục & body validate (-2.0); 0 pm.test & chưa chạy log (-2.0); thiếu bảng testcase (-1.0)",8.5,"Dính file rác Frontend/package-lock.json (-0.5); chưa cập nhật week3-tasks/daily/sprint-report (-1.0)",7.50,Khá
