@@ -1,7 +1,7 @@
 # Báo Cáo Tổng Kết Sprint 3 (Tuần 3: `2026-12-28` → `2027-01-02`)
 
 - **Nhánh tổng hợp:** `SP3`
-- **Báo cáo chi tiết các cụm:** [SP3-T01](../tasks/SP3-T01-report.md) · [SP3-T02](../tasks/SP3-T02-report.md) · [SP3-T03](../tasks/SP3-T03-report.md) · [SP3-T04](../tasks/SP3-T04-report.md) · [sprint-report.csv](./sprint-report.csv)
+- **Báo cáo chi tiết các cụm:** [SP3-T01](../tasks/SP3-T01-report.md) · [SP3-T02](../tasks/SP3-T02-report.md) · [SP3-T03](../tasks/SP3-T03-report.md) · [SP3-T04](../tasks/SP3-T04-report.md) · [SP3-T05](../tasks/SP3-T05-report.md) · [sprint-report.csv](./sprint-report.csv)
 - **Tài liệu SRS sau rà soát:** [SRS.md (`v1.2`)](../../common/SRS.md) · [srs-review-checklist.md](../tasks/srs-review-checklist.md)
 - **Biên bản họp tuần:** [weekly-meeting.md](./weekly-meeting.md) · [daily-meeting.md](./daily-meeting.md)
 
